@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استوديو السكرول أنيميشن — محول الفيديو ومختبر السكرول</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- JSZip Library for instant client-side ZIP packaging -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+    <!-- Google Font: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        surface: '#07070b',
+                        card: '#12121a',
+                        obsidian: '#050507',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #07070b;
+            color: #f4f4f5;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Sleek Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #07070b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.18);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.35);
+        }
+
+        /* Custom Range Slider */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: rgba(255, 255, 255, 0.1);
+            height: 6px;
+            border-radius: 9999px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 9999px;
+            background: #6366f1;
+            border: 2px solid #ffffff;
+            cursor: pointer;
+            box-shadow: 0 0 12px rgba(99, 102, 241, 0.6);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        /* Glassmorphism Utilities */
+        .glass-panel {
+            background: rgba(18, 18, 26, 0.78);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
+        }
+
+        .glass-pill {
+            background: rgba(14, 14, 20, 0.82);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        /* Drag & Drop Active Highlight */
+        .drop-active {
+            border-color: #818cf8 !important;
+            background-color: rgba(99, 102, 241, 0.1) !important;
+        }
+
+        /* Subtle Ambient Glows */
+        .hero-glow {
+            background: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.16) 0%, rgba(7, 7, 11, 0) 55%);
+        }
+        .ambient-glow {
+            background: radial-gradient(circle at center, rgba(99, 102, 241, 0.14) 0%, rgba(5, 5, 7, 0) 65%);
+        }
+
+        /* Smooth Bounce for Scroll Indicator */
+        @keyframes floatDown {
+            0%, 100% { transform: translateY(0); opacity: 0.5; }
+            50% { transform: translateY(8px); opacity: 1; }
+        }
+        .animate-float-down {
+            animation: floatDown 2s ease-in-out infinite;
+        }
+
+        /* Cinematic Story Text Transition */
+        .story-section {
+            transition: opacity 0.25s ease-out, transform 0.25s ease-out;
+            will-change: opacity, transform;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-surface text-zinc-100 selection:bg-indigo-500/30">
+
+    <!-- ==================== GLOBAL FLOATING TOP NAVIGATION ==================== -->
+    <nav class="fixed top-4 left-1/2 -translate-x-1/2 z-[60] w-[92%] max-w-md">
+        <div class="glass-pill rounded-2xl p-1.5 flex items-center justify-between gap-1.5 shadow-2xl">
+            <button id="tabConverter" class="flex-1 flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold transition-all bg-gradient-to-l from-indigo-500 to-purple-600 text-white shadow-lg shadow-indigo-500/25">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.375 19.5h17.25m-17.25 0a1.125 1.125 0 01-1.125-1.125M3.375 19.5h1.5C5.496 19.5 6 18.996 6 18.375m-3.75 0V5.625m0 12.75v-1.5c0-.621.504-1.125 1.125-1.125m18.375 2.625V5.625m0 12.75c0 .621-.504 1.125-1.125 1.125m1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125m0 3.75h-1.5A1.125 1.125 0 0118 18.375M20.625 4.5H3.375m17.25 0c.621 0 1.125.504 1.125 1.125M20.625 4.5h-1.5C18.504 4.5 18 5.004 18 5.625m3.75 0v1.5c0 .621-.504 1.125-1.125 1.125M3.375 4.5c-.621 0-1.125.504-1.125 1.125M3.375 4.5h1.5C5.496 4.5 6 5.004 6 5.625m-3.75 0v1.5c0 .621.504 1.125 1.125 1.125" />
+                </svg>
+                <span>محول الفيديو</span>
+            </button>
+            <button id="tabLab" class="flex-1 flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold transition-all text-zinc-400 hover:text-white hover:bg-white/5">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z" />
+                </svg>
+                <span>مختبر السكرول</span>
+                <span id="labReadyDot" class="hidden h-2 w-2 rounded-full bg-emerald-400"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ====================================================================== -->
+    <!-- ===================== VIEW 1: VIDEO TO FRAMES ======================== -->
+    <!-- ====================================================================== -->
+    <div id="converterView" class="min-h-screen hero-glow pt-24 pb-12 px-4 sm:px-6">
+        <div class="mx-auto max-w-5xl">
+
+            <!-- Header -->
+            <header class="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-white/10 pb-6">
+                <div class="flex items-center gap-3.5">
+                    <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 shadow-lg shadow-indigo-500/25">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-black tracking-tight text-white">
+                            محول الفيديو لفريمات <span class="text-indigo-400">WebP</span>
+                        </h1>
+                        <p class="text-xs sm:text-sm text-zinc-400">
+                            استخراج فريمات 1080p مترقمة وجاهزة للسكرول أنيميشن وتجربتها فوراً في المختبر
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 self-start sm:self-center">
+                    <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 px-3 py-1 text-xs font-semibold text-emerald-400">
+                        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                        100% محلي على جهازك
+                    </span>
+                </div>
+            </header>
+
+            <!-- Inline Alert Banner (No alert()) -->
+            <div id="alertBanner" class="hidden mb-6 rounded-2xl border px-4 py-3 text-sm font-medium flex items-center justify-between gap-3">
+                <span id="alertMessage"></span>
+                <button id="closeAlertBtn" class="text-xs opacity-75 hover:opacity-100 px-2 py-1">✕</button>
+            </div>
+
+            <!-- STEP 1: Upload Dropzone -->
+            <section id="uploadSection" class="mb-8">
+                <input type="file" id="videoInput" accept="video/mp4,video/webm,video/quicktime,video/*" class="hidden">
+                <div id="dropZone" class="group cursor-pointer rounded-3xl border-2 border-dashed border-white/15 bg-card/70 p-8 sm:p-14 text-center transition-all hover:border-indigo-400/60 hover:bg-card">
+                    <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 transition-transform group-hover:scale-110">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+                        </svg>
+                    </div>
+                    <h2 class="text-lg sm:text-xl font-bold text-white mb-2">
+                        اسحب الفيديو هنا أو اضغط لاختياره
+                    </h2>
+                    <p class="text-xs sm:text-sm text-zinc-400 mb-6 max-w-md mx-auto">
+                        يدعم MP4 و WebM و MOV بأي مقاس (Full HD أو 4K) من غير أي حد أقصى للمقاس.
+                    </p>
+                    <span class="inline-flex items-center gap-2 rounded-xl bg-white text-surface px-6 py-3 text-sm font-bold shadow-lg shadow-white/10 transition-transform group-hover:scale-105">
+                        اختيار ملف الفيديو
+                    </span>
+                </div>
+            </section>
+
+            <!-- STEP 2: Converter Workspace -->
+            <section id="workspaceSection" class="hidden space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+                    <!-- Video Preview & Metadata -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="rounded-3xl bg-card border border-white/10 p-4 sm:p-5">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold text-zinc-400">معاينة الفيديو الأصلي</span>
+                                <button id="changeVideoBtn" class="text-xs font-semibold text-indigo-400 hover:text-indigo-300 transition-colors">
+                                    تغيير الفيديو
+                                </button>
+                            </div>
+                            <div class="relative overflow-hidden rounded-2xl bg-black aspect-video flex items-center justify-center border border-white/5">
+                                <video id="sourceVideo" controls muted playsinline class="max-h-64 w-full object-contain"></video>
+                            </div>
+                            <div class="mt-4 grid grid-cols-3 gap-2 text-center">
+                                <div class="rounded-xl bg-white/5 border border-white/5 p-2.5">
+                                    <div class="text-[11px] text-zinc-400">المقاس الأصلي</div>
+                                    <div id="metaResolution" class="text-xs sm:text-sm font-bold font-mono text-white mt-0.5">--</div>
+                                </div>
+                                <div class="rounded-xl bg-white/5 border border-white/5 p-2.5">
+                                    <div class="text-[11px] text-zinc-400">المدة</div>
+                                    <div id="metaDuration" class="text-xs sm:text-sm font-bold font-mono text-white mt-0.5">--</div>
+                                </div>
+                                <div class="rounded-xl bg-white/5 border border-white/5 p-2.5">
+                                    <div class="text-[11px] text-zinc-400">حجم الفيديو</div>
+                                    <div id="metaFileSize" class="text-xs sm:text-sm font-bold font-mono text-white mt-0.5">--</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Output Summary Card -->
+                        <div class="rounded-3xl bg-gradient-to-br from-indigo-500/10 to-purple-500/10 border border-indigo-500/20 p-5">
+                            <div class="text-xs font-bold text-indigo-300 mb-3">ملخص الملف اللي هينزلك</div>
+                            <div class="space-y-2.5 text-sm">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-zinc-400">عدد الفريمات المتوقع:</span>
+                                    <span id="estFrames" class="font-bold font-mono text-white">0 فريم</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-zinc-400">أبعاد الصور النهائية:</span>
+                                    <span id="estDimensions" class="font-bold font-mono text-white">--</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-zinc-400">شكل التسمية:</span>
+                                    <span id="estNaming" class="font-mono text-xs text-emerald-300 bg-emerald-500/10 px-2 py-0.5 rounded-lg">frame_001.webp</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Settings Panel -->
+                    <div class="lg:col-span-7">
+                        <div class="rounded-3xl bg-card border border-white/10 p-5 sm:p-7 space-y-6">
+                            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
+                                <h3 class="text-base sm:text-lg font-bold text-white">إعدادات الاستخراج</h3>
+                                <button id="presetRecommendedBtn" class="rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/30 px-3 py-1.5 text-xs font-semibold text-indigo-300 transition-colors">
+                                    الإعدادات المثالية (WebP 1080p)
+                                </button>
+                            </div>
+
+                            <!-- Format & Resolution -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-zinc-300 mb-2">صيغة الصور</label>
+                                    <select id="formatSelect" class="w-full rounded-xl bg-surface border border-white/15 px-3.5 py-2.5 text-sm font-semibold text-white focus:border-indigo-500 focus:outline-none">
+                                        <option value="image/webp" selected>WebP (الأفضل والأخف للويب)</option>
+                                        <option value="image/jpeg">JPG (بديل متوافق مع الكل)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-zinc-300 mb-2">مقاس الصور (العرض)</label>
+                                    <select id="resolutionSelect" class="w-full rounded-xl bg-surface border border-white/15 px-3.5 py-2.5 text-sm font-semibold text-white focus:border-indigo-500 focus:outline-none">
+                                        <option value="original" selected>المقاس الأصلي كامل (بدون تصغير)</option>
+                                        <option value="1920">1920px (Full HD)</option>
+                                        <option value="1440">1440px (متوازن ونقي)</option>
+                                        <option value="1280">1280px (HD خفيف)</option>
+                                        <option value="1080">1080px (ممتاز للفيديو الطولي)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- FPS Slider -->
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <label class="text-xs font-bold text-zinc-300">عدد الفريمات في الثانية (FPS)</label>
+                                    <span id="fpsValueBadge" class="rounded-lg bg-indigo-500/20 px-2.5 py-0.5 text-xs font-bold font-mono text-indigo-300">16 FPS</span>
+                                </div>
+                                <input type="range" id="fpsSlider" min="8" max="30" step="1" value="16" class="w-full">
+                                <div class="flex justify-between text-[11px] text-zinc-500 mt-1.5">
+                                    <span>8 (أخف حجم)</span>
+                                    <span class="text-indigo-400 font-semibold">15 - 18 (مثالي للسكرول)</span>
+                                    <span>30 (أثقل)</span>
+                                </div>
+                            </div>
+
+                            <!-- Quality Slider -->
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <label class="text-xs font-bold text-zinc-300">جودة الصورة (Quality)</label>
+                                    <span id="qualityValueBadge" class="rounded-lg bg-emerald-500/20 px-2.5 py-0.5 text-xs font-bold font-mono text-emerald-300">88%</span>
+                                </div>
+                                <input type="range" id="qualitySlider" min="55" max="100" step="1" value="88" class="w-full">
+                                <div class="flex justify-between text-[11px] text-zinc-500 mt-1.5">
+                                    <span>55% (مضغوط)</span>
+                                    <span class="text-emerald-400 font-semibold">85% - 90% (صافي بدون مربعات)</span>
+                                    <span>100% (أعلى نقاء)</span>
+                                </div>
+                            </div>
+
+                            <!-- Start / End Trim -->
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-zinc-300 mb-1.5">بداية القص (ثانية)</label>
+                                    <input type="number" id="startTimeInput" min="0" step="0.1" value="0" class="w-full rounded-xl bg-surface border border-white/15 px-3.5 py-2 text-sm font-mono text-white focus:border-indigo-500 focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-zinc-300 mb-1.5">نهاية القص (ثانية)</label>
+                                    <input type="number" id="endTimeInput" min="0.1" step="0.1" value="10" class="w-full rounded-xl bg-surface border border-white/15 px-3.5 py-2 text-sm font-mono text-white focus:border-indigo-500 focus:outline-none">
+                                </div>
+                            </div>
+
+                            <!-- Convert Action Button -->
+                            <div class="pt-2">
+                                <button id="startExtractBtn" class="w-full flex items-center justify-center gap-3 rounded-2xl bg-gradient-to-l from-indigo-500 to-purple-600 hover:from-indigo-400 hover:to-purple-500 px-6 py-4 text-base font-bold text-white shadow-xl shadow-indigo-500/25 transition-all active:scale-[0.98]">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+                                    </svg>
+                                    <span>ابدأ تحويل الفيديو وتجهيز ملف ZIP</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STEP 3: Extraction Progress -->
+            <section id="progressSection" class="hidden rounded-3xl bg-card border border-white/10 p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+                    <div>
+                        <h3 id="progressTitle" class="text-lg font-bold text-white">جاري استخراج الفريمات...</h3>
+                        <p id="progressSubtitle" class="text-xs sm:text-sm text-zinc-400 mt-1">خليك فاتح الصفحة ثواني بس، كل الشغل بيتم بسرعة على جهازك.</p>
+                    </div>
+                    <button id="cancelExtractBtn" class="self-start sm:self-center rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 px-4 py-2 text-xs font-bold text-red-300 transition-colors">
+                        إلغاء
+                    </button>
+                </div>
+
+                <div class="mb-4">
+                    <div class="flex items-center justify-between text-xs font-bold mb-2">
+                        <span id="progressCount" class="font-mono text-zinc-300">0 / 0 فريم</span>
+                        <span id="progressSize" class="font-mono text-emerald-400">الحجم الحالي: 0.00 MB</span>
+                        <span id="progressPercent" class="font-mono text-indigo-400">0%</span>
+                    </div>
+                    <div class="h-3 w-full rounded-full bg-white/10 overflow-hidden">
+                        <div id="progressBar" class="h-full w-0 rounded-full bg-gradient-to-l from-indigo-400 to-purple-500 transition-all duration-100"></div>
+                    </div>
+                </div>
+
+                <div class="mt-5 flex items-center justify-center rounded-2xl bg-black/70 border border-white/5 p-3">
+                    <canvas id="livePreviewCanvas" class="max-h-56 w-auto rounded-xl object-contain"></canvas>
+                </div>
+            </section>
+
+            <!-- STEP 4: Results, Direct Scroll Test & ZIP Download -->
+            <section id="resultSection" class="hidden space-y-6">
+                <div class="rounded-3xl bg-card border border-emerald-500/30 p-6 sm:p-8 shadow-2xl shadow-emerald-500/5">
+                    
+                    <!-- Success Header & Primary Actions -->
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/10 pb-6 mb-6">
+                        <div class="flex items-center gap-3.5">
+                            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-black text-white">تم تجهيز الفريمات بنجاح!</h3>
+                                <p class="text-xs sm:text-sm text-zinc-400">تقدر تجربهم في مختبر السكرول فوراً أو تنزل ملف الـ ZIP.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2.5">
+                            <!-- Direct Bridge to Scroll Lab -->
+                            <button id="testInLabBtn" class="flex-1 sm:flex-none flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-l from-indigo-500 to-purple-600 hover:from-indigo-400 hover:to-purple-500 text-white px-5 py-3.5 text-sm font-black shadow-lg shadow-indigo-500/25 transition-all active:scale-95">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z" />
+                                </svg>
+                                <span>تجربة السكرول فوراً ⚡</span>
+                            </button>
+
+                            <button id="downloadZipBtn" class="flex-1 sm:flex-none flex items-center justify-center gap-2 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-surface px-5 py-3.5 text-sm font-black shadow-lg shadow-emerald-500/20 transition-all active:scale-95">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                                </svg>
+                                <span>تحميل ملف ZIP</span>
+                            </button>
+
+                            <button id="reconvertBtn" class="rounded-2xl bg-white/10 hover:bg-white/15 px-4 py-3.5 text-xs font-bold text-zinc-200 transition-colors">
+                                تعديل الإعدادات
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Stats Grid -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+                        <div class="rounded-2xl bg-surface border border-white/5 p-3.5 text-center">
+                            <div class="text-[11px] text-zinc-400">إجمالي المساحة</div>
+                            <div id="resTotalSize" class="text-lg font-black font-mono text-white mt-0.5">--</div>
+                            <div id="resSizeBadge" class="inline-block mt-1 rounded-md px-2 py-0.5 text-[10px] font-bold"></div>
+                        </div>
+                        <div class="rounded-2xl bg-surface border border-white/5 p-3.5 text-center">
+                            <div class="text-[11px] text-zinc-400">عدد الصور</div>
+                            <div id="resFrameCount" class="text-lg font-black font-mono text-white mt-0.5">--</div>
+                            <div class="text-[10px] text-zinc-500 mt-1">مترقمة بالتسلسل</div>
+                        </div>
+                        <div class="rounded-2xl bg-surface border border-white/5 p-3.5 text-center">
+                            <div class="text-[11px] text-zinc-400">المقاس النهائي</div>
+                            <div id="resDimensions" class="text-lg font-black font-mono text-white mt-0.5">--</div>
+                            <div id="resFormatLabel" class="text-[10px] text-indigo-400 font-bold mt-1">WebP</div>
+                        </div>
+                        <div class="rounded-2xl bg-surface border border-white/5 p-3.5 text-center">
+                            <div class="text-[11px] text-zinc-400">متوسط الصورة الواحدة</div>
+                            <div id="resAvgSize" class="text-lg font-black font-mono text-white mt-0.5">--</div>
+                            <div class="text-[10px] text-zinc-500 mt-1">خفيف وسريع</div>
+                        </div>
+                    </div>
+
+                    <!-- Live Quality Inspector -->
+                    <div class="rounded-2xl bg-surface border border-white/10 p-4 sm:p-5 mb-6">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h4 class="text-sm font-bold text-white">فحص الجودة (اختبار البكسلة)</h4>
+                                <p class="text-xs text-zinc-400">حرّك السلايدر وشوف الفريمات بجودتها الحقيقية قبل التحميل.</p>
+                            </div>
+                            <span id="inspectorFrameInfo" class="rounded-lg bg-white/10 px-3 py-1 text-xs font-mono text-indigo-300">frame_001.webp</span>
+                        </div>
+                        <div class="overflow-hidden rounded-xl bg-black border border-white/5 flex items-center justify-center">
+                            <img id="inspectorImage" src="" alt="معاينة الفريم" class="max-h-[400px] w-full object-contain">
+                        </div>
+                        <div class="mt-4 flex items-center gap-3">
+                            <span class="text-xs font-mono text-zinc-400">1</span>
+                            <input type="range" id="inspectorSlider" min="0" max="0" value="0" class="w-full">
+                            <span id="inspectorMaxLabel" class="text-xs font-mono text-zinc-400">1</span>
+                        </div>
+                    </div>
+
+                    <!-- Ready-to-Copy Vibe Coding Prompt -->
+                    <div class="rounded-2xl bg-indigo-500/10 border border-indigo-500/25 p-4 sm:p-5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm font-bold text-indigo-300">برومبت جاهز للفايب كودنج</span>
+                                <span class="rounded-full bg-indigo-500/20 px-2 py-0.5 text-[10px] font-semibold text-indigo-200">انسخه مع الفولدر</span>
+                            </div>
+                            <button id="copyPromptBtn" class="rounded-xl bg-indigo-500 hover:bg-indigo-400 px-3.5 py-1.5 text-xs font-bold text-white transition-colors">
+                                نسخ البرومبت
+                            </button>
+                        </div>
+                        <textarea id="vibePromptText" readonly rows="3" class="w-full rounded-xl bg-surface/80 border border-white/10 p-3 text-xs sm:text-sm text-zinc-200 leading-relaxed focus:outline-none resize-none"></textarea>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- ====================================================================== -->
+    <!-- ====================== VIEW 2: SCROLL LAB ============================ -->
+    <!-- ====================================================================== -->
+    <div id="labView" class="hidden bg-obsidian">
+
+        <!-- Hidden File Inputs for Lab -->
+        <input type="file" id="folderInput" webkitdirectory directory multiple class="hidden">
+        <input type="file" id="filesInput" multiple accept="image/*" class="hidden">
+
+        <!-- Lab Setup Overlay -->
+        <div id="setupOverlay" class="fixed inset-0 z-50 flex items-center justify-center p-4 pt-20 bg-obsidian/95 backdrop-blur-xl transition-opacity duration-500">
+            <div class="absolute inset-0 ambient-glow pointer-events-none"></div>
+
+            <div class="glass-panel relative w-full max-w-lg rounded-3xl p-6 sm:p-10 text-center">
+                <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-tr from-indigo-500/20 to-purple-500/20 border border-indigo-400/25 shadow-inner">
+                    <svg class="w-8 h-8 text-indigo-400" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+                    </svg>
+                </div>
+
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-2">
+                    مختبر السكرول أنيميشن
+                </h2>
+                <p class="text-sm text-zinc-400 leading-relaxed mb-7">
+                    اختار فولدر صور الفريمات من جهازك لتجربة السكرول أنيميشن لايف، أو حوّل فيديو في تاب <span class="text-indigo-300 font-semibold">محول الفيديو</span> وجربه هنا بضغطة واحدة.
+                </p>
+
+                <!-- Action Buttons -->
+                <div id="uploadActions" class="flex flex-col gap-3">
+                    <button id="btnSelectFolder" class="group relative flex w-full items-center justify-center gap-3 rounded-2xl bg-white text-obsidian px-6 py-4 text-base font-bold transition-all hover:bg-zinc-200 active:scale-[0.98] shadow-lg shadow-white/10">
+                        <svg class="w-5 h-5 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z" />
+                        </svg>
+                        <span>اختيار فولدر الفريمات</span>
+                    </button>
+
+                    <button id="btnSelectFiles" class="flex w-full items-center justify-center gap-2 rounded-2xl bg-white/5 border border-white/10 text-zinc-200 px-6 py-3.5 text-sm font-semibold transition-all hover:bg-white/10 active:scale-[0.98]">
+                        <svg class="w-4 h-4 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5z" />
+                        </svg>
+                        <span>أو تحديد الصور يدوياً (Ctrl + A)</span>
+                    </button>
+
+                    <!-- Close Overlay button if frames are already loaded -->
+                    <button id="btnResumeLab" class="hidden mt-1 text-xs font-semibold text-indigo-400 hover:text-indigo-300 py-2">
+                        العودة للأنيميشن الحالي ←
+                    </button>
+                </div>
+
+                <!-- Inline Error Message -->
+                <div id="labErrorBox" class="hidden mt-4 rounded-xl bg-red-500/10 border border-red-500/30 px-4 py-3 text-sm text-red-300"></div>
+
+                <!-- Loading Progress -->
+                <div id="labLoadingBox" class="hidden mt-6">
+                    <div class="flex items-center justify-between text-xs font-semibold text-zinc-300 mb-2">
+                        <span id="labLoadingText">جاري تجهيز الفريمات...</span>
+                        <span id="labLoadingPercent" class="text-indigo-400 font-mono">0%</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden">
+                        <div id="labLoadingBar" class="h-full w-0 rounded-full bg-gradient-to-l from-indigo-400 to-purple-500 transition-all duration-150"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Scroll Animation Stage -->
+        <main id="scrollContainer" class="relative w-full" style="height: 500vh;">
+            <div class="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center bg-obsidian">
+                <div class="absolute inset-0 ambient-glow pointer-events-none"></div>
+                <canvas id="heroCanvas" class="relative z-10 block w-full h-full"></canvas>
+                <div class="pointer-events-none absolute inset-0 z-20 bg-gradient-to-t from-obsidian/80 via-transparent to-obsidian/40"></div>
+
+                <!-- Cinematic Story Text Overlays -->
+                <div id="textOverlaysContainer" class="pointer-events-none absolute inset-0 z-30 flex flex-col justify-between p-6 sm:p-12 transition-opacity duration-300">
+                    
+                    <!-- Story 1: Hero -->
+                    <div id="story-1" class="story-section absolute inset-0 flex flex-col items-center justify-end pb-28 sm:pb-24 px-6 text-center opacity-0">
+                        <span class="inline-block rounded-full bg-white/10 border border-white/15 px-4 py-1 text-xs font-semibold tracking-wider text-indigo-300 mb-4 backdrop-blur-md">
+                            معاينة السكرول أنيميشن
+                        </span>
+                        <h2 class="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight text-white drop-shadow-2xl mb-3">
+                            تصميم ينبض بالحياة
+                        </h2>
+                        <p class="max-w-md text-sm sm:text-lg text-zinc-300 font-light">
+                            انزل بالسكرول لتحت وشوف الجودة وسلاسة الحركة في كل فريم.
+                        </p>
+                        <div class="mt-8 flex flex-col items-center gap-1.5 text-zinc-400 animate-float-down">
+                            <span class="text-xs font-medium">اسحب للأسفل</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Story 2: Right Card -->
+                    <div id="story-2" class="story-section absolute inset-x-6 bottom-28 sm:inset-auto sm:right-12 sm:top-1/2 sm:-translate-y-1/2 max-w-sm text-right opacity-0">
+                        <div class="glass-panel rounded-2xl p-5 sm:p-6">
+                            <span class="text-xs font-bold text-indigo-400 tracking-wider">01 / الدقة والانسيابية</span>
+                            <h3 class="text-xl sm:text-2xl font-bold text-white mt-1 mb-2">
+                                حركة ناعمة مع كل فريم
+                            </h3>
+                            <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                                معالجة الـ Canvas الذكية مع الـ Smooth Scroll بتترجم حركة السكرول بنعومة سينمائية.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Story 3: Left Card -->
+                    <div id="story-3" class="story-section absolute inset-x-6 bottom-28 sm:inset-auto sm:left-12 sm:top-1/2 sm:-translate-y-1/2 max-w-sm text-right opacity-0">
+                        <div class="glass-panel rounded-2xl p-5 sm:p-6">
+                            <span class="text-xs font-bold text-purple-400 tracking-wider">02 / جاهز للموقع الفعلي</span>
+                            <h3 class="text-xl sm:text-2xl font-bold text-white mt-1 mb-2">
+                                تحكم كامل في الكادر
+                            </h3>
+                            <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                                تقدر تخفي النصوص من الشريط اللي تحت عشان تفحص جودة الصورة لوحدها أو تغير وضع ملء الشاشة.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Story 4: Outro -->
+                    <div id="story-4" class="story-section absolute inset-0 flex flex-col items-center justify-end pb-28 sm:pb-24 px-6 text-center opacity-0">
+                        <h3 class="text-3xl sm:text-5xl font-black text-white drop-shadow-2xl mb-3">
+                            الجودة مظبوطة تمام؟
+                        </h3>
+                        <p class="max-w-md text-sm sm:text-base text-zinc-300 mb-6">
+                            اطلع لفوق تاني لإعادة الأنيميشن بالعكس، أو ارجع لتاب محول الفيديو لتعديل الجودة.
+                        </p>
+                        <button onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="pointer-events-auto rounded-full bg-white text-obsidian px-7 py-3 text-sm font-bold transition-transform hover:scale-105 active:scale-95 shadow-xl shadow-white/15">
+                            العودة للبداية ↑
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Floating Bottom Control Bar (Visible only in Lab when frames are loaded) -->
+        <div id="controlBar" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-2xl">
+            <div class="glass-pill rounded-2xl px-3 py-2.5 sm:px-5 sm:py-3 flex flex-wrap items-center justify-between gap-2 sm:gap-4 shadow-2xl">
+                <div class="flex items-center gap-3">
+                    <div class="flex items-center gap-1.5">
+                        <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span id="frameCounter" class="text-xs sm:text-sm font-bold font-mono text-white">1 / 1</span>
+                    </div>
+                    <span class="text-zinc-600">|</span>
+                    <span id="scrollPercent" class="text-xs font-mono text-indigo-300">0%</span>
+                </div>
+
+                <div class="flex items-center gap-1.5 sm:gap-2">
+                    <button id="btnFitMode" title="تغيير مقاس العرض" class="rounded-xl bg-white/10 hover:bg-white/20 px-2.5 py-1.5 text-xs font-semibold text-zinc-200 transition-colors">
+                        كامل الكادر
+                    </button>
+                    <button id="btnToggleText" title="إظهار أو إخفاء النصوص" class="rounded-xl bg-white/10 hover:bg-white/20 px-2.5 py-1.5 text-xs font-semibold text-zinc-200 transition-colors">
+                        إخفاء النصوص
+                    </button>
+                    <button id="btnScrollSpeed" title="تغيير سرعة وطول السكرول" class="rounded-xl bg-white/10 hover:bg-white/20 px-2.5 py-1.5 text-xs font-semibold text-zinc-200 transition-colors">
+                        سرعة: عادي
+                    </button>
+                    <button id="btnChangeFolder" title="اختيار فولدر جديد" class="rounded-xl bg-indigo-500/25 hover:bg-indigo-500/40 border border-indigo-400/30 px-2.5 py-1.5 text-xs font-semibold text-indigo-200 transition-colors">
+                        تغيير الصور
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Hidden Offscreen Processing Canvas for Converter -->
+    <canvas id="workCanvas" class="hidden"></canvas>
+
+    <!-- ====================================================================== -->
+    <!-- ====================== UNIFIED JAVASCRIPT ENGINE ===================== -->
+    <!-- ====================================================================== -->
+    <script>
+        // =====================================================================
+        // 1. GLOBAL TAB NAVIGATION CONTROLLER
+        // =====================================================================
+        let activeTab = 'converter'; // 'converter' | 'lab'
+
+        const tabConverter = document.getElementById('tabConverter');
+        const tabLab = document.getElementById('tabLab');
+        const labReadyDot = document.getElementById('labReadyDot');
+        const converterView = document.getElementById('converterView');
+        const labView = document.getElementById('labView');
+
+        function switchTab(targetTab) {
+            activeTab = targetTab;
+
+            if (targetTab === 'converter') {
+                // Pause Lab animation loop to save CPU
+                stopLabLoop();
+
+                converterView.classList.remove('hidden');
+                labView.classList.add('hidden');
+                controlBar.classList.add('hidden');
+
+                // Active Tab Styling
+                tabConverter.className = 'flex-1 flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold transition-all bg-gradient-to-l from-indigo-500 to-purple-600 text-white shadow-lg shadow-indigo-500/25';
+                tabLab.className = 'flex-1 flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold transition-all text-zinc-400 hover:text-white hover:bg-white/5';
+
+                window.scrollTo({ top: 0, behavior: 'instant' });
+            } else {
+                converterView.classList.add('hidden');
+                labView.classList.remove('hidden');
+
+                // Active Tab Styling
+                tabLab.className = 'flex-1 flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold transition-all bg-gradient-to-l from-indigo-500 to-purple-600 text-white shadow-lg shadow-indigo-500/25';
+                tabConverter.className = 'flex-1 flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold transition-all text-zinc-400 hover:text-white hover:bg-white/5';
+
+                window.scrollTo({ top: 0, behavior: 'instant' });
+
+                // If frames are already loaded in Lab, resume seamlessly
+                if (labFrames.length > 0 && setupOverlay.classList.contains('hidden')) {
+                    controlBar.classList.remove('hidden');
+                    resizeLabCanvas();
+                    startLabLoop();
+                }
+            }
+        }
+
+        tabConverter.addEventListener('click', () => switchTab('converter'));
+        tabLab.addEventListener('click', () => switchTab('lab'));
+
+
+        // =====================================================================
+        // 2. CONVERTER MODULE (VIDEO -> WEBP / JPG FRAMES + ZIP)
+        // =====================================================================
+        let videoFile = null;
+        let videoUrl = null;
+        let extractedBlobs = [];
+        let extractedPreviewUrls = [];
+        let finalZipBlob = null;
+        let isExtracting = false;
+        let isCancelled = false;
+
+        // Converter DOM
+        const videoInput = document.getElementById('videoInput');
+        const dropZone = document.getElementById('dropZone');
+        const uploadSection = document.getElementById('uploadSection');
+        const workspaceSection = document.getElementById('workspaceSection');
+        const progressSection = document.getElementById('progressSection');
+        const resultSection = document.getElementById('resultSection');
+
+        const alertBanner = document.getElementById('alertBanner');
+        const alertMessage = document.getElementById('alertMessage');
+        const closeAlertBtn = document.getElementById('closeAlertBtn');
+
+        const sourceVideo = document.getElementById('sourceVideo');
+        const changeVideoBtn = document.getElementById('changeVideoBtn');
+        const metaResolution = document.getElementById('metaResolution');
+        const metaDuration = document.getElementById('metaDuration');
+        const metaFileSize = document.getElementById('metaFileSize');
+
+        const formatSelect = document.getElementById('formatSelect');
+        const resolutionSelect = document.getElementById('resolutionSelect');
+        const fpsSlider = document.getElementById('fpsSlider');
+        const fpsValueBadge = document.getElementById('fpsValueBadge');
+        const qualitySlider = document.getElementById('qualitySlider');
+        const qualityValueBadge = document.getElementById('qualityValueBadge');
+        const startTimeInput = document.getElementById('startTimeInput');
+        const endTimeInput = document.getElementById('endTimeInput');
+        const presetRecommendedBtn = document.getElementById('presetRecommendedBtn');
+
+        const estFrames = document.getElementById('estFrames');
+        const estDimensions = document.getElementById('estDimensions');
+        const estNaming = document.getElementById('estNaming');
+
+        const startExtractBtn = document.getElementById('startExtractBtn');
+        const cancelExtractBtn = document.getElementById('cancelExtractBtn');
+        const progressTitle = document.getElementById('progressTitle');
+        const progressSubtitle = document.getElementById('progressSubtitle');
+        const progressCount = document.getElementById('progressCount');
+        const progressSize = document.getElementById('progressSize');
+        const progressPercent = document.getElementById('progressPercent');
+        const progressBar = document.getElementById('progressBar');
+        const livePreviewCanvas = document.getElementById('livePreviewCanvas');
+        const livePreviewCtx = livePreviewCanvas.getContext('2d');
+
+        const workCanvas = document.getElementById('workCanvas');
+        const workCtx = workCanvas.getContext('2d', { alpha: false });
+
+        const testInLabBtn = document.getElementById('testInLabBtn');
+        const downloadZipBtn = document.getElementById('downloadZipBtn');
+        const reconvertBtn = document.getElementById('reconvertBtn');
+        const resTotalSize = document.getElementById('resTotalSize');
+        const resSizeBadge = document.getElementById('resSizeBadge');
+        const resFrameCount = document.getElementById('resFrameCount');
+        const resDimensions = document.getElementById('resDimensions');
+        const resFormatLabel = document.getElementById('resFormatLabel');
+        const resAvgSize = document.getElementById('resAvgSize');
+
+        const inspectorImage = document.getElementById('inspectorImage');
+        const inspectorSlider = document.getElementById('inspectorSlider');
+        const inspectorFrameInfo = document.getElementById('inspectorFrameInfo');
+        const inspectorMaxLabel = document.getElementById('inspectorMaxLabel');
+        const vibePromptText = document.getElementById('vibePromptText');
+        const copyPromptBtn = document.getElementById('copyPromptBtn');
+
+        function showAlert(msg, type = 'error') {
+            alertMessage.textContent = msg;
+            alertBanner.className = 'mb-6 rounded-2xl border px-4 py-3 text-sm font-medium flex items-center justify-between gap-3';
+            if (type === 'error') {
+                alertBanner.classList.add('bg-red-500/10', 'border-red-500/30', 'text-red-300');
+            } else {
+                alertBanner.classList.add('bg-emerald-500/10', 'border-emerald-500/30', 'text-emerald-300');
+            }
+            alertBanner.classList.remove('hidden');
+        }
+
+        function hideAlert() {
+            alertBanner.classList.add('hidden');
+        }
+
+        closeAlertBtn.addEventListener('click', hideAlert);
+
+        // Drag & Drop / File Picker
+        dropZone.addEventListener('click', () => videoInput.click());
+        changeVideoBtn.addEventListener('click', () => {
+            videoInput.value = '';
+            videoInput.click();
+        });
+
+        ['dragenter', 'dragover'].forEach(evt => {
+            dropZone.addEventListener(evt, (e) => {
+                e.preventDefault();
+                dropZone.classList.add('drop-active');
+            });
+        });
+
+        ['dragleave', 'drop'].forEach(evt => {
+            dropZone.addEventListener(evt, (e) => {
+                e.preventDefault();
+                dropZone.classList.remove('drop-active');
+            });
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            const file = e.dataTransfer.files[0];
+            if (file) loadVideoFile(file);
+        });
+
+        videoInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) loadVideoFile(file);
+        });
+
+        function loadVideoFile(file) {
+            hideAlert();
+            if (!file.type.startsWith('video/') && !/\.(mp4|webm|mov|m4v)$/i.test(file.name)) {
+                showAlert('من فضلك اختار ملف فيديو صالح (MP4 أو WebM أو MOV).');
+                return;
+            }
+
+            if (videoUrl) URL.revokeObjectURL(videoUrl);
+            cleanupExtractedPreviews();
+
+            videoFile = file;
+            videoUrl = URL.createObjectURL(file);
+            sourceVideo.src = videoUrl;
+            sourceVideo.load();
+
+            sourceVideo.onloadedmetadata = () => {
+                const w = sourceVideo.videoWidth;
+                const h = sourceVideo.videoHeight;
+                const dur = sourceVideo.duration;
+
+                if (!w || !h || !isFinite(dur)) {
+                    showAlert('المتصفح مش قادر يقرأ الفيديو ده. جرب فيديو بصيغة MP4 (H.264).');
+                    return;
+                }
+
+                metaResolution.textContent = `${w}×${h}`;
+                metaDuration.textContent = `${dur.toFixed(1)} ث`;
+                metaFileSize.textContent = `${(file.size / (1024 * 1024)).toFixed(2)} MB`;
+
+                startTimeInput.value = 0;
+                startTimeInput.max = Math.max(0, dur - 0.1).toFixed(1);
+                endTimeInput.value = dur.toFixed(2);
+                endTimeInput.max = dur.toFixed(2);
+
+                uploadSection.classList.add('hidden');
+                resultSection.classList.add('hidden');
+                progressSection.classList.add('hidden');
+                workspaceSection.classList.remove('hidden');
+
+                updateEstimates();
+            };
+
+            sourceVideo.onerror = () => {
+                showAlert('حصل خطأ في تشغيل الفيديو. تأكد إنه ملف MP4 سليم.');
+            };
+        }
+
+        function getTargetDimensions() {
+            const origW = sourceVideo.videoWidth || 1920;
+            const origH = sourceVideo.videoHeight || 1080;
+            const resMode = resolutionSelect.value;
+
+            if (resMode === 'original') {
+                return { width: origW, height: origH };
+            }
+
+            const targetW = Math.min(parseInt(resMode, 10), origW);
+            const scale = targetW / origW;
+            const targetH = Math.round(origH * scale);
+            return { width: targetW, height: targetH };
+        }
+
+        function updateEstimates() {
+            const fps = parseInt(fpsSlider.value, 10);
+            const quality = parseInt(qualitySlider.value, 10);
+            const start = Math.max(0, parseFloat(startTimeInput.value) || 0);
+            const dur = sourceVideo.duration || 0;
+            const end = Math.min(dur, parseFloat(endTimeInput.value) || dur);
+            const clipLength = Math.max(0.1, end - start);
+
+            const totalFrames = Math.max(2, Math.floor(clipLength * fps));
+            const { width, height } = getTargetDimensions();
+            const ext = formatSelect.value === 'image/webp' ? 'webp' : 'jpg';
+
+            fpsValueBadge.textContent = `${fps} FPS`;
+            qualityValueBadge.textContent = `${quality}%`;
+            estFrames.textContent = `${totalFrames} فريم`;
+            estDimensions.textContent = `${width} × ${height}`;
+            estNaming.textContent = `frame_001.${ext}`;
+        }
+
+        [formatSelect, resolutionSelect, fpsSlider, qualitySlider, startTimeInput, endTimeInput].forEach(el => {
+            el.addEventListener('input', updateEstimates);
+            el.addEventListener('change', updateEstimates);
+        });
+
+        presetRecommendedBtn.addEventListener('click', () => {
+            formatSelect.value = 'image/webp';
+            resolutionSelect.value = 'original';
+            fpsSlider.value = 16;
+            qualitySlider.value = 88;
+            updateEstimates();
+            showAlert('تم تطبيق الإعدادات المثالية: صيغة WebP بالمقاس الأصلي الكامل وجودة 88%.', 'success');
+            setTimeout(hideAlert, 3000);
+        });
+
+        function seekVideoTo(video, time) {
+            return new Promise((resolve) => {
+                if (Math.abs(video.currentTime - time) < 0.0005 && video.readyState >= 2) {
+                    requestAnimationFrame(() => resolve());
+                    return;
+                }
+
+                let settled = false;
+                const onSeeked = () => {
+                    if (settled) return;
+                    settled = true;
+                    requestAnimationFrame(() => resolve());
+                };
+
+                video.addEventListener('seeked', onSeeked, { once: true });
+                video.currentTime = time;
+
+                setTimeout(() => {
+                    if (!settled) {
+                        settled = true;
+                        video.removeEventListener('seeked', onSeeked);
+                        resolve();
+                    }
+                }, 1500);
+            });
+        }
+
+        function canvasToBlob(canvas, mimeType, quality) {
+            return new Promise((resolve, reject) => {
+                canvas.toBlob((blob) => {
+                    if (blob) resolve(blob);
+                    else reject(new Error('فشل ضغط الصورة من الكانفاس.'));
+                }, mimeType, quality);
+            });
+        }
+
+        function cleanupExtractedPreviews() {
+            extractedPreviewUrls.forEach(url => URL.revokeObjectURL(url));
+            extractedPreviewUrls = [];
+            extractedBlobs = [];
+            finalZipBlob = null;
+        }
+
+        // Start Frame Extraction
+        startExtractBtn.addEventListener('click', async () => {
+            if (isExtracting || !videoFile) return;
+            hideAlert();
+
+            const fps = parseInt(fpsSlider.value, 10);
+            const quality = parseInt(qualitySlider.value, 10) / 100;
+            const mimeType = formatSelect.value;
+            const ext = mimeType === 'image/webp' ? 'webp' : 'jpg';
+
+            const dur = sourceVideo.duration;
+            const start = Math.max(0, parseFloat(startTimeInput.value) || 0);
+            const end = Math.min(dur, parseFloat(endTimeInput.value) || dur);
+
+            if (end <= start) {
+                showAlert('وقت النهاية لازم يكون أكبر من وقت البداية.');
+                return;
+            }
+
+            const clipLength = end - start;
+            const totalFrames = Math.max(2, Math.floor(clipLength * fps));
+            const { width, height } = getTargetDimensions();
+
+            isExtracting = true;
+            isCancelled = false;
+            cleanupExtractedPreviews();
+
+            sourceVideo.pause();
+            sourceVideo.muted = true;
+
+            workspaceSection.classList.add('hidden');
+            resultSection.classList.add('hidden');
+            progressSection.classList.remove('hidden');
+
+            progressTitle.textContent = 'جاري استخراج الفريمات بجودة عالية...';
+            progressSubtitle.textContent = 'خليك فاتح الصفحة ثواني بس، كل الشغل بيتم بسرعة على جهازك.';
+            progressBar.style.width = '0%';
+            progressPercent.textContent = '0%';
+            progressCount.textContent = `0 / ${totalFrames} فريم`;
+            progressSize.textContent = 'الحجم الحالي: 0.00 MB';
+
+            workCanvas.width = width;
+            workCanvas.height = height;
+            workCtx.imageSmoothingEnabled = true;
+            workCtx.imageSmoothingQuality = 'high';
+
+            livePreviewCanvas.width = Math.min(width, 640);
+            livePreviewCanvas.height = Math.round(livePreviewCanvas.width * (height / width));
+
+            try {
+                const zip = new JSZip();
+                let totalBytes = 0;
+                const padLength = totalFrames >= 1000 ? 4 : 3;
+
+                for (let i = 0; i < totalFrames; i++) {
+                    if (isCancelled) {
+                        isExtracting = false;
+                        progressSection.classList.add('hidden');
+                        workspaceSection.classList.remove('hidden');
+                        showAlert('تم إلغاء عملية التحويل.', 'error');
+                        return;
+                    }
+
+                    const targetTime = Math.min(start + (i / fps), dur - 0.005);
+                    await seekVideoTo(sourceVideo, targetTime);
+
+                    workCtx.drawImage(sourceVideo, 0, 0, width, height);
+                    livePreviewCtx.drawImage(workCanvas, 0, 0, livePreviewCanvas.width, livePreviewCanvas.height);
+
+                    const blob = await canvasToBlob(workCanvas, mimeType, quality);
+                    totalBytes += blob.size;
+
+                    const frameNum = String(i + 1).padStart(padLength, '0');
+                    const fileName = `frame_${frameNum}.${ext}`;
+
+                    zip.file(fileName, blob);
+                    extractedBlobs.push({ name: fileName, blob, sizeKB: (blob.size / 1024).toFixed(1) });
+                    extractedPreviewUrls.push(URL.createObjectURL(blob));
+
+                    const pct = Math.round(((i + 1) / totalFrames) * 100);
+                    progressBar.style.width = `${pct}%`;
+                    progressPercent.textContent = `${pct}%`;
+                    progressCount.textContent = `${i + 1} / ${totalFrames} فريم`;
+                    progressSize.textContent = `الحجم الحالي: ${(totalBytes / (1024 * 1024)).toFixed(2)} MB`;
+                }
+
+                progressTitle.textContent = 'جاري تجميع ملف الـ ZIP...';
+                progressSubtitle.textContent = 'ثانية واحدة وهيبقى جاهز.';
+
+                finalZipBlob = await zip.generateAsync({
+                    type: 'blob',
+                    compression: 'STORE'
+                });
+
+                showResultsUI(totalFrames, totalBytes, width, height, ext, padLength);
+            } catch (err) {
+                console.error(err);
+                progressSection.classList.add('hidden');
+                workspaceSection.classList.remove('hidden');
+                showAlert('حصل خطأ أثناء استخراج الفريمات. جرب تقلل عدد الفريمات أو اختار صيغة JPG.');
+            } finally {
+                isExtracting = false;
+            }
+        });
+
+        cancelExtractBtn.addEventListener('click', () => {
+            isCancelled = true;
+        });
+
+        function showResultsUI(count, totalBytes, width, height, ext, padLength) {
+            const totalMB = totalBytes / (1024 * 1024);
+            const avgKB = (totalBytes / count) / 1024;
+
+            resTotalSize.textContent = `${totalMB.toFixed(2)} MB`;
+            resFrameCount.textContent = `${count} صورة`;
+            resDimensions.textContent = `${width}×${height}`;
+            resFormatLabel.textContent = ext.toUpperCase();
+            resAvgSize.textContent = `${avgKB.toFixed(0)} KB`;
+
+            resSizeBadge.className = 'inline-block mt-1 rounded-md px-2 py-0.5 text-[10px] font-bold';
+            if (totalMB <= 15) {
+                resSizeBadge.textContent = 'مثالي وسريع جداً';
+                resSizeBadge.classList.add('bg-emerald-500/15', 'text-emerald-400');
+            } else if (totalMB <= 20) {
+                resSizeBadge.textContent = 'ممتاز للويب';
+                resSizeBadge.classList.add('bg-amber-500/15', 'text-amber-300');
+            } else {
+                resSizeBadge.textContent = 'تقيل شوية (قلل الجودة أو FPS)';
+                resSizeBadge.classList.add('bg-red-500/15', 'text-red-300');
+            }
+
+            inspectorSlider.min = 0;
+            inspectorSlider.max = count - 1;
+            inspectorSlider.value = Math.floor(count / 2);
+            inspectorMaxLabel.textContent = count;
+            updateInspector(parseInt(inspectorSlider.value, 10));
+
+            const firstFrameName = `frame_${String(1).padStart(padLength, '0')}.${ext}`;
+            const lastFrameName = `frame_${String(count).padStart(padLength, '0')}.${ext}`;
+            const orientation = width >= height ? 'بالعرض (16:9)' : 'بالطول (9:16)';
+
+            vibePromptText.value = `اعملي موقع احترافي بـ Scroll Animation ناعم باستخدام HTML5 Canvas مع دعم devicePixelRatio و Smooth Scroll (Lerp). عندي فولدر صور اسمه frames فيه ${count} صورة بصيغة ${ext.toUpperCase()} ومقاسها ${width}x${height} ${orientation} ومترقمة من ${firstFrameName} لحد ${lastFrameName}. خلي الصور تتحمّل تدريجياً عشان الموقع يفتح بسرعة، ويكون متجاوب بشكل شيك على الكمبيوتر والموبايل.`;
+
+            progressSection.classList.add('hidden');
+            resultSection.classList.remove('hidden');
+        }
+
+        function updateInspector(index) {
+            if (!extractedPreviewUrls[index]) return;
+            inspectorImage.src = extractedPreviewUrls[index];
+            const info = extractedBlobs[index];
+            inspectorFrameInfo.textContent = `${info.name} (${info.sizeKB} KB)`;
+        }
+
+        inspectorSlider.addEventListener('input', (e) => {
+            updateInspector(parseInt(e.target.value, 10));
+        });
+
+        // Direct Bridge: Send Extracted Blobs Straight to Scroll Lab!
+        testInLabBtn.addEventListener('click', () => {
+            if (extractedBlobs.length < 2) return;
+            const blobsArray = extractedBlobs.map(item => item.blob);
+            switchTab('lab');
+            loadBlobsIntoLab(blobsArray);
+        });
+
+        function triggerZipDownload() {
+            if (!finalZipBlob) return;
+            const url = URL.createObjectURL(finalZipBlob);
+            const a = document.createElement('a');
+            a.href = url;
+            const baseName = videoFile ? videoFile.name.replace(/\.[^/.]+$/, '') : 'scroll';
+            a.download = `${baseName}_frames_webp.zip`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 5000);
+        }
+
+        downloadZipBtn.addEventListener('click', triggerZipDownload);
+
+        reconvertBtn.addEventListener('click', () => {
+            resultSection.classList.add('hidden');
+            workspaceSection.classList.remove('hidden');
+        });
+
+        copyPromptBtn.addEventListener('click', () => {
+            try {
+                vibePromptText.select();
+                vibePromptText.setSelectionRange(0, 99999);
+                document.execCommand('copy');
+                const originalText = copyPromptBtn.textContent;
+                copyPromptBtn.textContent = 'تم النسخ ✓';
+                copyPromptBtn.classList.replace('bg-indigo-500', 'bg-emerald-500');
+                setTimeout(() => {
+                    copyPromptBtn.textContent = originalText;
+                    copyPromptBtn.classList.replace('bg-emerald-500', 'bg-indigo-500');
+                }, 2000);
+            } catch (err) {
+                showAlert('انسخ النص يدوياً بالضغط عليه و Ctrl+C.');
+            }
+        });
+
+
+        // =====================================================================
+        // 3. SCROLL LAB MODULE (INTERACTIVE HIGH-DPI CANVAS PLAYER)
+        // =====================================================================
+        let labFrames = [];
+        let labObjectUrls = [];
+        let labTotalFrames = 0;
+        let currentFrame = 0;
+        let targetFrame = 0;
+        let fitMode = 'contain';
+        let showText = true;
+        let isSlowCinematic = false;
+        let animationFrameId = null;
+
+        // Lab DOM
+        const folderInput = document.getElementById('folderInput');
+        const filesInput = document.getElementById('filesInput');
+        const btnSelectFolder = document.getElementById('btnSelectFolder');
+        const btnSelectFiles = document.getElementById('btnSelectFiles');
+        const btnResumeLab = document.getElementById('btnResumeLab');
+        const setupOverlay = document.getElementById('setupOverlay');
+        const uploadActions = document.getElementById('uploadActions');
+        const labLoadingBox = document.getElementById('labLoadingBox');
+        const labLoadingBar = document.getElementById('labLoadingBar');
+        const labLoadingText = document.getElementById('labLoadingText');
+        const labLoadingPercent = document.getElementById('labLoadingPercent');
+        const labErrorBox = document.getElementById('labErrorBox');
+
+        const scrollContainer = document.getElementById('scrollContainer');
+        const heroCanvas = document.getElementById('heroCanvas');
+        const heroCtx = heroCanvas.getContext('2d', { alpha: false });
+        const controlBar = document.getElementById('controlBar');
+        const frameCounter = document.getElementById('frameCounter');
+        const scrollPercent = document.getElementById('scrollPercent');
+        const textOverlaysContainer = document.getElementById('textOverlaysContainer');
+
+        const btnFitMode = document.getElementById('btnFitMode');
+        const btnToggleText = document.getElementById('btnToggleText');
+        const btnScrollSpeed = document.getElementById('btnScrollSpeed');
+        const btnChangeFolder = document.getElementById('btnChangeFolder');
+
+        const stories = [
+            { el: document.getElementById('story-1'), start: 0.00, end: 0.22 },
+            { el: document.getElementById('story-2'), start: 0.27, end: 0.50 },
+            { el: document.getElementById('story-3'), start: 0.55, end: 0.78 },
+            { el: document.getElementById('story-4'), start: 0.83, end: 1.00 }
+        ];
+
+        function showLabError(msg) {
+            labErrorBox.textContent = msg;
+            labErrorBox.classList.remove('hidden');
+        }
+
+        function hideLabError() {
+            labErrorBox.classList.add('hidden');
+        }
+
+        btnSelectFolder.addEventListener('click', () => {
+            hideLabError();
+            folderInput.value = '';
+            folderInput.click();
+        });
+
+        btnSelectFiles.addEventListener('click', () => {
+            hideLabError();
+            filesInput.value = '';
+            filesInput.click();
+        });
+
+        btnResumeLab.addEventListener('click', () => {
+            setupOverlay.classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => setupOverlay.classList.add('hidden'), 400);
+            controlBar.classList.remove('hidden');
+            startLabLoop();
+        });
+
+        btnChangeFolder.addEventListener('click', () => {
+            stopLabLoop();
+            setupOverlay.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+            uploadActions.classList.remove('hidden');
+            labLoadingBox.classList.add('hidden');
+            if (labFrames.length > 0) {
+                btnResumeLab.classList.remove('hidden');
+            }
+        });
+
+        folderInput.addEventListener('change', (e) => handleLabFilesSelected(e.target.files));
+        filesInput.addEventListener('change', (e) => handleLabFilesSelected(e.target.files));
+
+        async function handleLabFilesSelected(fileList) {
+            if (!fileList || fileList.length === 0) return;
+
+            const imageFiles = Array.from(fileList).filter(file =>
+                file.type.startsWith('image/') || /\.(webp|png|jpe?g)$/i.test(file.name)
+            );
+
+            if (imageFiles.length < 2) {
+                showLabError('يرجى اختيار فولدر يحتوي على صور الفريمات (صورتين على الأقل).');
+                return;
+            }
+
+            // Natural numeric sort: frame_001, frame_002 ...
+            imageFiles.sort((a, b) =>
+                a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' })
+            );
+
+            await loadBlobsIntoLab(imageFiles);
+        }
+
+        // Core Loader used by both File Picker and Converter Direct Bridge
+        async function loadBlobsIntoLab(blobsOrFiles) {
+            try {
+                hideLabError();
+                setupOverlay.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+                uploadActions.classList.add('hidden');
+                labLoadingBox.classList.remove('hidden');
+
+                // Release old URLs
+                labObjectUrls.forEach(url => URL.revokeObjectURL(url));
+                labObjectUrls = [];
+                labFrames = [];
+
+                const total = blobsOrFiles.length;
+                let loadedCount = 0;
+
+                const loadPromises = blobsOrFiles.map((item, index) => {
+                    return new Promise((resolve) => {
+                        const url = URL.createObjectURL(item);
+                        labObjectUrls.push(url);
+
+                        const img = new Image();
+                        img.onload = () => {
+                            labFrames[index] = img;
+                            loadedCount++;
+                            updateLabLoadingUI(loadedCount, total);
+                            resolve();
+                        };
+                        img.onerror = () => {
+                            loadedCount++;
+                            updateLabLoadingUI(loadedCount, total);
+                            resolve();
+                        };
+                        img.src = url;
+                    });
+                });
+
+                await Promise.all(loadPromises);
+
+                labFrames = labFrames.filter(Boolean);
+                labTotalFrames = labFrames.length;
+
+                if (labTotalFrames === 0) {
+                    uploadActions.classList.remove('hidden');
+                    labLoadingBox.classList.add('hidden');
+                    showLabError('حدث خطأ أثناء قراءة الصور.');
+                    return;
+                }
+
+                // Auto-pick best fit mode: landscape fills better with contain/cover cleanly
+                const firstImg = labFrames[0];
+                fitMode = firstImg.naturalWidth > firstImg.naturalHeight ? 'cover' : 'contain';
+                btnFitMode.textContent = fitMode === 'contain' ? 'كامل الكادر' : 'ملء الشاشة';
+
+                labReadyDot.classList.remove('hidden');
+                startLabExperience();
+            } catch (err) {
+                console.error(err);
+                uploadActions.classList.remove('hidden');
+                labLoadingBox.classList.add('hidden');
+                showLabError('حصل خطأ غير متوقع أثناء تحميل الصور.');
+            }
+        }
+
+        function updateLabLoadingUI(loaded, total) {
+            const pct = Math.round((loaded / total) * 100);
+            labLoadingBar.style.width = `${pct}%`;
+            labLoadingPercent.textContent = `${pct}%`;
+            labLoadingText.textContent = `جاري تجهيز الفريمات (${loaded} / ${total})...`;
+        }
+
+        function startLabExperience() {
+            window.scrollTo({ top: 0, behavior: 'instant' });
+            currentFrame = 0;
+            targetFrame = 0;
+
+            resizeLabCanvas();
+            drawLabFrame(0);
+            updateStoryOverlays(0);
+
+            frameCounter.textContent = `1 / ${labTotalFrames}`;
+            scrollPercent.textContent = '0%';
+
+            setupOverlay.classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                setupOverlay.classList.add('hidden');
+            }, 450);
+
+            controlBar.classList.remove('hidden');
+            startLabLoop();
+        }
+
+        function resizeLabCanvas() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+
+            heroCanvas.width = width * dpr;
+            heroCanvas.height = height * dpr;
+            heroCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            if (labFrames.length > 0) {
+                drawLabFrame(Math.min(Math.max(Math.round(currentFrame), 0), labTotalFrames - 1));
+            }
+        }
+
+        window.addEventListener('resize', () => {
+            if (activeTab === 'lab') resizeLabCanvas();
+        });
+
+        function drawLabFrame(index) {
+            const img = labFrames[index];
+            if (!img) return;
+
+            const cw = window.innerWidth;
+            const ch = window.innerHeight;
+
+            heroCtx.fillStyle = '#050507';
+            heroCtx.fillRect(0, 0, cw, ch);
+
+            const imgRatio = img.naturalWidth / img.naturalHeight;
+            const canvasRatio = cw / ch;
+
+            let drawWidth, drawHeight;
+
+            if (fitMode === 'contain') {
+                if (imgRatio > canvasRatio) {
+                    drawWidth = cw;
+                    drawHeight = cw / imgRatio;
+                } else {
+                    drawHeight = ch;
+                    drawWidth = ch * imgRatio;
+                }
+            } else {
+                if (imgRatio > canvasRatio) {
+                    drawHeight = ch;
+                    drawWidth = ch * imgRatio;
+                } else {
+                    drawWidth = cw;
+                    drawHeight = cw / imgRatio;
+                }
+            }
+
+            const offsetX = (cw - drawWidth) / 2;
+            const offsetY = (ch - drawHeight) / 2;
+
+            heroCtx.imageSmoothingEnabled = true;
+            heroCtx.imageSmoothingQuality = 'high';
+            heroCtx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
+        }
+
+        function getScrollProgress() {
+            const maxScroll = scrollContainer.offsetHeight - window.innerHeight;
+            if (maxScroll <= 0) return 0;
+            return Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
+        }
+
+        function startLabLoop() {
+            stopLabLoop();
+            renderLabLoop();
+        }
+
+        function stopLabLoop() {
+            if (animationFrameId) {
+                cancelAnimationFrame(animationFrameId);
+                animationFrameId = null;
+            }
+        }
+
+        function renderLabLoop() {
+            if (activeTab !== 'lab' || labTotalFrames === 0) return;
+
+            const progress = getScrollProgress();
+            targetFrame = progress * (labTotalFrames - 1);
+
+            const diff = targetFrame - currentFrame;
+            if (Math.abs(diff) > 0.01) {
+                currentFrame += diff * 0.12;
+                const frameIndex = Math.min(Math.max(Math.round(currentFrame), 0), labTotalFrames - 1);
+                drawLabFrame(frameIndex);
+
+                frameCounter.textContent = `${frameIndex + 1} / ${labTotalFrames}`;
+                scrollPercent.textContent = `${Math.round(progress * 100)}%`;
+
+                updateStoryOverlays(progress);
+            }
+
+            animationFrameId = requestAnimationFrame(renderLabLoop);
+        }
+
+        function updateStoryOverlays(progress) {
+            if (!showText) return;
+
+            stories.forEach(s => {
+                const { el, start, end } = s;
+                const fadeZone = 0.05;
+
+                if (progress >= start && progress <= end) {
+                    let opacity = 1;
+                    let translateY = 0;
+
+                    if (progress < start + fadeZone) {
+                        const t = (progress - start) / fadeZone;
+                        opacity = t;
+                        translateY = (1 - t) * 24;
+                    } else if (progress > end - fadeZone && end < 1) {
+                        const t = (end - progress) / fadeZone;
+                        opacity = t;
+                        translateY = (1 - t) * -24;
+                    }
+
+                    el.style.opacity = opacity.toFixed(3);
+                    el.style.transform = `translateY(${translateY.toFixed(1)}px)`;
+                } else {
+                    el.style.opacity = '0';
+                }
+            });
+        }
+
+        // Control Bar Buttons
+        btnFitMode.addEventListener('click', () => {
+            fitMode = fitMode === 'contain' ? 'cover' : 'contain';
+            btnFitMode.textContent = fitMode === 'contain' ? 'كامل الكادر' : 'ملء الشاشة';
+            drawLabFrame(Math.min(Math.max(Math.round(currentFrame), 0), labTotalFrames - 1));
+        });
+
+        btnToggleText.addEventListener('click', () => {
+            showText = !showText;
+            btnToggleText.textContent = showText ? 'إخفاء النصوص' : 'إظهار النصوص';
+            textOverlaysContainer.style.opacity = showText ? '1' : '0';
+        });
+
+        btnScrollSpeed.addEventListener('click', () => {
+            isSlowCinematic = !isSlowCinematic;
+            scrollContainer.style.height = isSlowCinematic ? '800vh' : '500vh';
+            btnScrollSpeed.textContent = isSlowCinematic ? 'سرعة: سينمائي' : 'سرعة: عادي';
+        });
+    </script>
+</body>
+</html>
