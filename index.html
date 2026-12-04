@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>استوديو أدواتي</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+    body {
+      background: #0b0f19;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+    header { text-align: center; margin-bottom: 40px; }
+    header h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    header p { color: #94a3b8; font-size: 1rem; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      width: 100%;
+      max-width: 900px;
+    }
+
+    .card {
+      background: #131b2e;
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      padding: 24px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: #38bdf8;
+      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.15);
+    }
+    .icon { font-size: 1.8rem; }
+    .card h2 { font-size: 1.2rem; color: #f1f5f9; }
+    .file-name { font-size: 0.8rem; color: #64748b; direction: ltr; text-align: right; }
+    .badge {
+      align-self: flex-start;
+      margin-top: auto;
+      padding: 4px 12px;
+      background: rgba(56, 189, 248, 0.12);
+      color: #38bdf8;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+    .status { color: #94a3b8; text-align: center; grid-column: 1 / -1; padding: 30px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>استوديو أدواتي</h1>
+    <p>كل الأدوات بتظهر هنا تلقائياً بمجرد رفعها</p>
+  </header>
+
+  <main class="grid" id="tools-grid">
+    <div class="status">جاري تحميل الأدوات...</div>
+  </main>
+
+  <script>
+    // ====== عدّل اسم المشروع هنا بس ======
+    const USERNAME = "skamonyalaa";
+    const REPO = "my-tools"; // اكتب هنا اسم الـ Repository الجديد بالظبط
+    // =====================================
+
+    async function loadTools() {
+      const grid = document.getElementById("tools-grid");
+      try {
+        const res = await fetch(`https://api.github.com/repos/${USERNAME}/${REPO}/contents/`);
+        if (!res.ok) throw new Error("تأكد من اسم المشروع وإنه Public");
+        const files = await res.json();
+
+        // فلترة ملفات الـ HTML واستبعاد index.html
+        const htmlFiles = files.filter(f =>
+          f.name.toLowerCase().endsWith(".html") &&
+          f.name.toLowerCase() !== "index.html"
+        );
+
+        if (htmlFiles.length === 0) {
+          grid.innerHTML = `<div class="status">مفيش أدوات مرفوعة لسه.. ارفع أول ملف HTML وهتظهر هنا فوراً!</div>`;
+          return;
+        }
+
+        grid.innerHTML = "";
+
+        for (const file of htmlFiles) {
+          // محاولة قراءة عنوان الصفحة (<title>) من جوه الملف نفسه
+          let title = file.name.replace(".html", "").replace(/[-_]/g, " ");
+          try {
+            const pageRes = await fetch(`./${file.name}`);
+            const text = await pageRes.text();
+            const match = text.match(/<title>(.*?)<\/title>/i);
+            if (match && match[1]) title = match[1].trim();
+          } catch (e) {}
+
+          const card = document.createElement("a");
+          card.href = file.name;
+          card.className = "card";
+          card.innerHTML = `
+            <div class="icon">🛠️</div>
+            <h2>${title}</h2>
+            <div class="file-name">${file.name}</div>
+            <span class="badge">افتح الأداة ←</span>
+          `;
+          grid.appendChild(card);
+        }
+      } catch (err) {
+        grid.innerHTML = `<div class="status">حصل مشكلة في تحميل الأدوات: ${err.message}</div>`;
+      }
+    }
+
+    loadTools();
+  </script>
+
+</body>
+</html>
