@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مهندس برومبتات الفايب كودنج — Vibe Coding Prompt Builder</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Font: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        brandBlue: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#2563eb',
+                            600: '#1d4ed8',
+                            700: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        brandOrange: {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            500: '#f97316',
+                            600: '#ea580c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Subtle Top Background Pattern */
+        .bg-mesh {
+            background-image:
+                radial-gradient(at 85% 0%, rgba(37, 99, 235, 0.08) 0px, transparent 50%),
+                radial-gradient(at 15% 0%, rgba(249, 115, 22, 0.09) 0px, transparent 50%);
+        }
+
+        /* Sleek Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Interactive Option Card */
+        .opt-card {
+            transition: all 0.16s ease;
+            border: 1.5px solid #e2e8f0;
+            background: #ffffff;
+        }
+        .opt-card:hover {
+            border-color: #93c5fd;
+            background: #f8fafc;
+            transform: translateY(-1px);
+        }
+        .opt-card.selected {
+            border-color: #2563eb;
+            background: #eff6ff;
+            box-shadow: 0 4px 14px -4px rgba(37, 99, 235, 0.22);
+        }
+        .opt-card.selected-orange {
+            border-color: #f97316;
+            background: #fff7ed;
+            box-shadow: 0 4px 14px -4px rgba(249, 115, 22, 0.22);
+        }
+
+        /* Multi-Select Chip */
+        .chip-btn {
+            transition: all 0.15s ease;
+            border: 1.5px solid #e2e8f0;
+            background: #ffffff;
+            color: #334155;
+        }
+        .chip-btn:hover {
+            border-color: #fdba74;
+            background: #fff7ed;
+        }
+        .chip-btn.selected {
+            border-color: #f97316;
+            background: #f97316;
+            color: #ffffff;
+            box-shadow: 0 4px 10px -2px rgba(249, 115, 22, 0.35);
+        }
+
+        /* Step Transition */
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .step-animate {
+            animation: fadeSlide 0.22s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50 bg-mesh text-slate-900 selection:bg-orange-200 selection:text-slate-900">
+
+    <!-- ==================== STICKY HEADER ==================== -->
+    <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brandBlue-600 to-brandOrange-500 text-white shadow-md shadow-blue-500/20">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-black text-brandBlue-900 leading-tight">
+                        مهندس برومبتات <span class="text-brandOrange-500">الفايب كودنج</span>
+                    </h1>
+                    <p class="text-[11px] sm:text-xs text-slate-500 font-medium">
+                        أسئلة تفاعلية + معماري SQL &amp; RLS ذكي حسب مشروعك
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <!-- Hub Return Button -->
+                <a href="index.html" class="inline-flex items-center gap-1.5 rounded-xl bg-brandBlue-50 hover:bg-brandBlue-100 border border-brandBlue-100 px-3 py-2 text-xs font-bold text-brandBlue-700 transition-colors">
+                    <span>الرئيسية</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+                    </svg>
+                </a>
+                <button id="resetBtn" type="button" class="rounded-xl bg-slate-100 hover:bg-red-50 hover:text-red-600 border border-slate-200 px-3 py-2 text-xs font-bold text-slate-600 transition-colors">
+                    إعادة ضبط
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Inline Toast Notification (No alert() or confirm()) -->
+    <div id="toastBar" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md rounded-2xl bg-brandBlue-900 text-white px-4 py-3 text-sm font-bold shadow-2xl flex items-center justify-between gap-3">
+        <span id="toastMessage"></span>
+        <div id="toastButtons" class="flex items-center gap-2"></div>
+    </div>
+
+    <!-- ==================== MAIN CONTAINER ==================== -->
+    <main class="mx-auto max-w-7xl px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- Stepper Navigation -->
+        <div class="mb-6 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <button type="button" data-step="1" class="step-nav-btn rounded-2xl p-3 text-right border-2 transition-all bg-white border-brandBlue-500 shadow-sm">
+                <div class="flex items-center gap-2.5">
+                    <span class="step-badge flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brandBlue-600 text-xs font-black text-white">1</span>
+                    <div class="min-w-0">
+                        <div class="step-title text-xs sm:text-sm font-extrabold text-brandBlue-900 truncate">الفكرة واللغة</div>
+                        <div class="text-[10px] text-slate-500 truncate">نوع الموقع وهويته</div>
+                    </div>
+                </div>
+            </button>
+            <button type="button" data-step="2" class="step-nav-btn rounded-2xl p-3 text-right border-2 transition-all bg-white border-slate-200 hover:border-brandBlue-100">
+                <div class="flex items-center gap-2.5">
+                    <span class="step-badge flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-xs font-black text-slate-500">2</span>
+                    <div class="min-w-0">
+                        <div class="step-title text-xs sm:text-sm font-extrabold text-slate-700 truncate">الشكل والأنيميشن</div>
+                        <div class="text-[10px] text-slate-400 truncate">ألوان، خط، سكرول</div>
+                    </div>
+                </div>
+            </button>
+            <button type="button" data-step="3" class="step-nav-btn rounded-2xl p-3 text-right border-2 transition-all bg-white border-slate-200 hover:border-brandBlue-100">
+                <div class="flex items-center gap-2.5">
+                    <span class="step-badge flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-xs font-black text-slate-500">3</span>
+                    <div class="min-w-0">
+                        <div class="step-title text-xs sm:text-sm font-extrabold text-slate-700 truncate">الداتابيز و RLS</div>
+                        <div class="text-[10px] text-slate-400 truncate">جداول، صلاحيات، أمان</div>
+                    </div>
+                </div>
+            </button>
+            <button type="button" data-step="4" class="step-nav-btn rounded-2xl p-3 text-right border-2 transition-all bg-white border-slate-200 hover:border-brandBlue-100">
+                <div class="flex items-center gap-2.5">
+                    <span class="step-badge flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-xs font-black text-slate-500">4</span>
+                    <div class="min-w-0">
+                        <div class="step-title text-xs sm:text-sm font-extrabold text-slate-700 truncate">المنصة واللمسات</div>
+                        <div class="text-[10px] text-slate-400 truncate">Lovable / Cursor / AI</div>
+                    </div>
+                </div>
+            </button>
+        </div>
+
+        <!-- Split Workspace: Wizard (Right in RTL) + Live Output (Left in RTL) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- ============================================================== -->
+            <!-- ==================== WIZARD STEPS COLUMN ===================== -->
+            <!-- ============================================================== -->
+            <div class="lg:col-span-7 space-y-5">
+
+                <!-- ==================== STEP 1: IDEA & LANGUAGE ==================== -->
+                <section id="panel-1" class="step-panel step-animate rounded-3xl bg-white border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
+                    <div class="border-b border-slate-100 pb-4 flex items-center justify-between gap-2">
+                        <div>
+                            <span class="inline-block rounded-full bg-brandOrange-50 text-brandOrange-600 px-3 py-0.5 text-xs font-bold mb-1">المرحلة 1 من 4</span>
+                            <h2 class="text-xl font-black text-brandBlue-900">بتبني إيه النهاردة؟</h2>
+                        </div>
+                        <span class="text-xs text-slate-400 font-semibold hidden sm:inline">أي اختيار مش موجود اكتبه بإيدك ✏️</span>
+                    </div>
+
+                    <!-- Optional Name & Quick Summary -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">اسم المشروع / البراند (اختياري)</label>
+                            <input type="text" id="projectName" placeholder="مثلاً: متجر نور، عيادة الشفاء..." class="w-full rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:bg-white focus:border-brandBlue-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">فكرة المشروع في سطر (اختياري)</label>
+                            <input type="text" id="projectSummary" placeholder="مثلاً: موقع لبيع ساعات فاخرة وحجز صيانة..." class="w-full rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:bg-white focus:border-brandBlue-500 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Project Type -->
+                    <div>
+                        <label class="block text-sm font-extrabold text-brandBlue-900 mb-3">1. اختار نوع الموقع أو التطبيق:</label>
+                        <div id="projectTypeGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+                        <div id="customProjectTypeWrap" class="hidden mt-3">
+                            <input type="text" id="customProjectType" placeholder="اكتب نوع الموقع اللي في دماغك (مثلاً: منصة كورسات، موقع عقارات، أداة حسابات...)" class="w-full rounded-xl bg-brandOrange-50/70 border-2 border-brandOrange-500/50 px-4 py-2.5 text-sm font-semibold text-slate-900 placeholder-slate-500 focus:border-brandOrange-500 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Site Language -->
+                    <div>
+                        <label class="block text-sm font-extrabold text-brandBlue-900 mb-3">2. لغة الموقع واتجاهه:</label>
+                        <div id="siteLangGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+                        <div id="customSiteLangWrap" class="hidden mt-3">
+                            <input type="text" id="customSiteLang" placeholder="اكتب اللغة المطلوبة (مثلاً: مصري عامي، فرانكو، فرنسي...)" class="w-full rounded-xl bg-brandOrange-50/70 border-2 border-brandOrange-500/50 px-4 py-2.5 text-sm font-semibold text-slate-900 placeholder-slate-500 focus:border-brandOrange-500 focus:outline-none">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== STEP 2: VISUALS, FONTS & ANIMATION ==================== -->
+                <section id="panel-2" class="step-panel hidden step-animate rounded-3xl bg-white border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
+                    <div class="border-b border-slate-100 pb-4">
+                        <span class="inline-block rounded-full bg-brandOrange-50 text-brandOrange-600 px-3 py-0.5 text-xs font-bold mb-1">المرحلة 2 من 4</span>
+                        <h2 class="text-xl font-black text-brandBlue-900">الشكل، الخطوط، والأنيميشن</h2>
+                        <p class="text-xs text-slate-500 mt-1">حدد ستايل الموقع وهل فيه Scroll Animation ولا موقع عادي.</p>
+                    </div>
+
+                    <!-- Theme Mode -->
+                    <div>
+                        <label class="block text-sm font-extrabold text-brandBlue-900 mb-2.5">1. وضع الألوان (Theme Mode):</label>
+                        <div id="themeModeGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+                        <div id="customThemeModeWrap" class="hidden mt-3">
+                            <input type="text" id="customThemeMode" placeholder="اوصف المود اللي في دماغك (مثلاً: ألوان باستيل دافية، نيون سايبربانك...)" class="w-full rounded-xl bg-brandOrange-50/70 border-2 border-brandOrange-500/50 px-4 py-2.5 text-sm font-semibold text-slate-900 focus:border-brandOrange-500 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Color Palette -->
+                    <div>
+                        <label class="block text-sm font-extrabold text-brandBlue-900 mb-2.5">2. باليتة الألوان:</label>
+                        <div id="paletteGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+                        <div id="customPaletteWrap" class="hidden mt-3">
+                            <input type="text" id="customPalette" placeholder="اكتب الألوان اللي عايزها أو أكوادها (مثلاً: أبيض مع أخضر زمردي ولمسة ذهبي)" class="w-full rounded-xl bg-brandOrange-50/70 border-2 border-brandOrange-500/50 px-4 py-2.5 text-sm font-semibold text-slate-900 focus:border-brandOrange-500 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Typography / Font -->
+                    <div>
+                        <label class="block text-sm font-extrabold text-brandBlue-900 mb-2.5">3. نوع الخط (Typography):</label>
+                        <div id="fontGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+                        <div id="customFontWrap" class="hidden mt-3">
+                            <input type="text" id="customFont" placeholder="اكتب اسم الخط أو اوصف شكله (مثلاً: خط ملعبك ومجنون، خط فرانكو، خط رقعة، خط ريترو...)" class="w-full rounded-xl bg-brandOrange-50/70 border-2 border-brandOrange-500/50 px-4 py-2.5 text-sm font-semibold text-slate-900 focus:border-brandOrange-500 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Animation & Scroll Animation Choice -->
+                    <div class="rounded-2xl bg-brandBlue-50/60 border border-brandBlue-100 p-4 space-y-3">
+                        <label class="block text-sm font-extrabold text-brandBlue-900">4. مستوى الأنيميشن (هل محتاج Scroll Animation؟):</label>
+                        <div id="animationGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+
+                        <!-- Helpful Note when Scroll Animation is picked (No frame count asked!) -->
+                        <div id="scrollAnimNote" class="hidden rounded-xl bg-white border border-brandOrange-500/40 p-3.5 text-xs text-slate-700 leading-relaxed flex items-start gap-2.5">
+                            <span class="text-lg leading-none">🎬</span>
+                            <div>
+                                <strong class="text-brandOrange-600">ممتاز!</strong> مش هنحدد عدد فريمات هنا؛ البرومبت هيوضح للذكاء الاصطناعي إن الموقع بيعتمد على <strong>Scroll Animation سينمائي بالكانفاس</strong> وإنك هترفق معاه فولدر/ملف الفريمات اللي هتحوّله، فيبني الكود جاهز يستقبلهم أوتوماتيك مع تحميل تدريجي سريع.
+                            </div>
+                        </div>
+
+                        <div id="customAnimationWrap" class="hidden">
+                            <input type="text" id="customAnimation" placeholder="اوصف الحركة أو الأنيميشن اللي عايزه في الموقع..." class="w-full rounded-xl bg-white border-2 border-brandOrange-500/50 px-4 py-2.5 text-sm font-semibold text-slate-900 focus:border-brandOrange-500 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Smart Sections -->
+                    <div>
+                        <label class="block text-sm font-extrabold text-brandBlue-900 mb-2">5. الأقسام المطلوبة في الصفحة (اختار اللي يناسبك):</label>
+                        <div id="sectionsChips" class="flex flex-wrap gap-2 mb-3"></div>
+                        <input type="text" id="customSectionsInput" placeholder="أقسام إضافية من دماغك؟ اكتبها هنا وافصل بينهم بفاصلة (مثلاً: حاسبة أسعار، مقارنة باقات...)" class="w-full rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:bg-white focus:border-brandOrange-500 focus:outline-none">
+                    </div>
+                </section>
+
+                <!-- ==================== STEP 3: INTERACTIVE DATABASE & DYNAMIC RLS ARCHITECT ==================== -->
+                <section id="panel-3" class="step-panel hidden step-animate rounded-3xl bg-white border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
+                    <div class="border-b border-slate-100 pb-4">
+                        <span class="inline-block rounded-full bg-brandOrange-50 text-brandOrange-600 px-3 py-0.5 text-xs font-bold mb-1">المرحلة 3 من 4 — تفاعلية وذكية</span>
+                        <h2 class="text-xl font-black text-brandBlue-900">معماري الداتابيز و RLS (حسب موقعك)</h2>
+                        <p class="text-xs text-slate-500 mt-1">كل جدول أو ميزة هتختارها هتطلعلك أسئلة الصلاحيات الخاصة بيها بس، وتتحوّل فوراً لكود SQL آمن.</p>
+                    </div>
+
+                    <!-- Smart Recommendation Banner -->
+                    <div class="rounded-2xl bg-brandBlue-50 border border-brandBlue-100 p-4 flex items-start gap-3">
+                        <span class="text-xl leading-none mt-0.5">💡</span>
+                        <p id="dbSmartAdvice" class="text-xs sm:text-sm text-brandBlue-900 font-semibold leading-relaxed"></p>
+                    </div>
+
+                    <!-- Q1: Need Database? -->
+                    <div>
+                        <label class="block text-sm font-extrabold text-brandBlue-900 mb-3">1. هل مشروعك محتاج داتابيز (تخزين بيانات ومستخدمين)؟</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <button type="button" data-need-db="no" class="need-db-btn opt-card rounded-2xl p-4 text-right">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-sm font-black text-brandBlue-900">⚡ لأ، موقع ثابت (Static)</span>
+                                </div>
+                                <p class="text-xs text-slate-500 leading-relaxed">سريع جداً ومش محتاج سيرفر أو داتابيز (مثالي للبورتفوليو وصفحات الهبوط).</p>
+                            </button>
+                            <button type="button" data-need-db="yes" class="need-db-btn opt-card rounded-2xl p-4 text-right">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-sm font-black text-brandBlue-900">🗄️ أيوه، محتاج داتابيز</span>
+                                </div>
+                                <p class="text-xs text-slate-500 leading-relaxed">لحفظ بيانات ومستخدمين + توليد كود SQL وصلاحيات RLS مخصصة لمشروعك.</p>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- BRANCH A: NO DATABASE (Static Follow-up) -->
+                    <div id="staticBranch" class="hidden rounded-2xl bg-slate-50 border border-slate-200 p-4 sm:p-5 space-y-3">
+                        <label class="block text-sm font-extrabold text-brandBlue-900">سؤال سريع: لو فيه فورم تواصل في الموقع، يبعت الرسالة فين؟</label>
+                        <div id="staticContactGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+                        <div id="customStaticContactWrap" class="hidden mt-2">
+                            <input type="text" id="customStaticContact" placeholder="اكتب طريقة التواصل اللي عايزها (مثلاً: بوت تيليجرام، فورم Google Sheets...)" class="w-full rounded-xl bg-white border-2 border-brandOrange-500/50 px-3.5 py-2 text-sm text-slate-900 focus:border-brandOrange-500 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <!-- BRANCH B: YES DATABASE (Interactive Back-and-Forth Architect) -->
+                    <div id="databaseBranch" class="hidden space-y-6">
+
+                        <!-- DB Provider -->
+                        <div>
+                            <label class="block text-sm font-extrabold text-brandBlue-900 mb-2.5">2. اختار نوع الداتابيز:</label>
+                            <div id="dbProviderGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+                            <div id="customDbProviderWrap" class="hidden mt-2.5">
+                                <input type="text" id="customDbProvider" placeholder="اكتب اسم الداتابيز اللي عايز تستخدمها (مثلاً: MongoDB، Appwrite، PocketBase...)" class="w-full rounded-xl bg-brandOrange-50/70 border-2 border-brandOrange-500/50 px-4 py-2.5 text-sm font-semibold text-slate-900 focus:border-brandOrange-500 focus:outline-none">
+                            </div>
+                        </div>
+
+                        <!-- Auth Question -->
+                        <div>
+                            <label class="block text-sm font-extrabold text-brandBlue-900 mb-2.5">3. هل محتاج تسجيل دخول (Authentication)؟</label>
+                            <div id="authGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+                            <div id="customAuthWrap" class="hidden mt-2.5">
+                                <input type="text" id="customAuth" placeholder="اكتب طريقة الدخول المطلوبة (مثلاً: رقم الموبايل OTP، دخول برمز سري...)" class="w-full rounded-xl bg-brandOrange-50/70 border-2 border-brandOrange-500/50 px-4 py-2.5 text-sm font-semibold text-slate-900 focus:border-brandOrange-500 focus:outline-none">
+                            </div>
+                        </div>
+
+                        <!-- Storage & Admin Row -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2.5">
+                                <label class="block text-xs font-extrabold text-brandBlue-900">4. رفع صور أو ملفات (Storage)؟</label>
+                                <div id="storageGrid" class="grid grid-cols-2 gap-2"></div>
+                            </div>
+                            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2.5">
+                                <label class="block text-xs font-extrabold text-brandBlue-900">5. لوحة تحكم (Admin Dashboard)؟</label>
+                                <div id="adminGrid" class="grid grid-cols-2 gap-2"></div>
+                            </div>
+                        </div>
+
+                        <!-- Tables Builder (Determines what RLS questions appear!) -->
+                        <div class="rounded-2xl bg-brandOrange-50/50 border border-brandOrange-500/30 p-4 sm:p-5 space-y-3">
+                            <div>
+                                <label class="block text-sm font-extrabold text-brandBlue-900">6. اختار الجداول الفعلية اللي موقعك محتاجها فقط:</label>
+                                <p class="text-xs text-slate-600 mt-0.5">اختار اللي يخص مشروعك بس؛ الأسئلة اللي تحت وكود الـ SQL هيتبنوا بناءً على الجداول دي بالظبط.</p>
+                            </div>
+                            <div id="tablesChips" class="flex flex-wrap gap-2"></div>
+                            <div class="pt-1">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">عايز جدول إضافي من دماغك؟ (اختياري ✏️)</label>
+                                <input type="text" id="customTablesInput" placeholder="مثلاً: courses (الكورسات) أو properties (العقارات) — افصل بينهم بفاصلة" class="w-full rounded-xl bg-white border border-slate-200 px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:border-brandOrange-500 focus:outline-none">
+                            </div>
+                        </div>
+
+                        <!-- ==================== DYNAMIC PER-TABLE RLS ARCHITECT ==================== -->
+                        <div id="rlsArchitectSection" class="rounded-2xl bg-brandBlue-50/75 border border-brandBlue-500/30 p-4 sm:p-5 space-y-4">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <label class="block text-sm font-extrabold text-brandBlue-900">7. أسئلة الأمان وصلاحيات كل جدول (Dynamic RLS) 🔒</label>
+                                    <p class="text-xs text-slate-600 mt-0.5">دي أسئلة مخصصة بس للجداول والمميزات اللي اخترتها فوق — كل إجابة بتتحوّل لـ SQL Policy حقيقية.</p>
+                                </div>
+                                <span id="rlsTableCountBadge" class="shrink-0 rounded-full bg-brandBlue-600 text-white px-2.5 py-0.5 text-[11px] font-bold">0 جداول</span>
+                            </div>
+
+                            <!-- Admin Identification (Only shown when Admin Dashboard is ON or any policy needs Admin) -->
+                            <div id="adminEmailWrap" class="hidden rounded-xl bg-white border-2 border-brandBlue-500/30 p-3.5 space-y-2">
+                                <div class="flex items-center justify-between gap-2">
+                                    <label for="adminEmailInput" class="block text-xs font-extrabold text-brandBlue-900">📧 إيميل الأدمن (المدير الوحيد اللي ليه كل الصلاحيات):</label>
+                                    <span class="rounded-md bg-brandOrange-50 text-brandOrange-600 px-2 py-0.5 text-[10px] font-bold">مهم للأمان</span>
+                                </div>
+                                <input type="email" id="adminEmailInput" dir="ltr" placeholder="admin@yourdomain.com" class="w-full rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2 text-sm font-mono text-slate-900 placeholder-slate-400 focus:bg-white focus:border-brandBlue-500 focus:outline-none text-left">
+                                <p class="text-[11px] text-slate-500">هنعمل دالة <code class="bg-slate-100 px-1 rounded font-mono text-brandBlue-700">is_admin()</code> في SQL تتأكد من الإيميل ده عشان محدش غيرك يقدر يشوف أو يعدّل بيانات الأدمن.</p>
+                            </div>
+
+                            <!-- Dynamic Per-Table Permission Cards Container -->
+                            <div id="dynamicRlsCardsContainer" class="space-y-3"></div>
+
+                            <!-- Custom Permissions Free Input -->
+                            <div class="pt-1 space-y-1.5">
+                                <label for="customPermissionsInput" class="block text-xs font-bold text-slate-700">شروط أمان أو صلاحيات إضافية خاصة بموقعك (اختياري) ✏️:</label>
+                                <input type="text" id="customPermissionsInput" placeholder="مثلاً: ممنوع تعديل الطلب بعد تأكيده، أو المشتركين أصحاب الباقة المدفوعة بس يشوفوا الفيديوهات..." class="w-full rounded-xl bg-white border border-slate-200 px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:border-brandOrange-500 focus:outline-none">
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- ==================== STEP 4: TARGET PLATFORM & FINAL TOUCHES ==================== -->
+                <section id="panel-4" class="step-panel hidden step-animate rounded-3xl bg-white border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
+                    <div class="border-b border-slate-100 pb-4">
+                        <span class="inline-block rounded-full bg-brandOrange-50 text-brandOrange-600 px-3 py-0.5 text-xs font-bold mb-1">المرحلة 4 من 4</span>
+                        <h2 class="text-xl font-black text-brandBlue-900">هتستخدم البرومبت فين؟</h2>
+                        <p class="text-xs text-slate-500 mt-1">عشان نظبطلك التقنية والأسلوب في البرومبت على مقاس أداة الذكاء الاصطناعي اللي شغال عليها.</p>
+                    </div>
+
+                    <!-- Target AI Tool -->
+                    <div>
+                        <label class="block text-sm font-extrabold text-brandBlue-900 mb-3">1. اختار منصة الفايب كودنج:</label>
+                        <div id="platformGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+                        <div id="customPlatformWrap" class="hidden mt-3">
+                            <input type="text" id="customPlatform" placeholder="اكتب اسم الأداة أو التقنية (مثلاً: Next.js + Prisma، Vue، Windsurf...)" class="w-full rounded-xl bg-brandOrange-50/70 border-2 border-brandOrange-500/50 px-4 py-2.5 text-sm font-semibold text-slate-900 focus:border-brandOrange-500 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Extra Requirements / Notes -->
+                    <div>
+                        <label for="extraNotes" class="block text-sm font-extrabold text-brandBlue-900 mb-2">2. أي تفاصيل أو شروط زيادة عايز تكتبها بإيدك؟ (اختياري) ✏️</label>
+                        <textarea id="extraNotes" rows="4" placeholder="مثلاً: عايز الموقع يفتح سريع جداً على الموبايل، ويكون فيه زرار واتساب عائم، ويدعم الدفع عند الاستلام..." class="w-full rounded-2xl bg-slate-50 border border-slate-200 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:bg-white focus:border-brandBlue-500 focus:outline-none resize-y"></textarea>
+                    </div>
+
+                    <!-- Ready Callout -->
+                    <div class="rounded-2xl bg-gradient-to-l from-brandBlue-50 to-brandOrange-50 border border-brandBlue-100 p-4 flex items-center justify-between gap-3">
+                        <div class="text-xs sm:text-sm font-bold text-brandBlue-900">
+                            🚀 كل حاجة جاهزة! انسخ البرومبت من الصندوق، ولو فعّلت Supabase افتح تاب <strong>دليل Supabase</strong> عشان تنسخ كود الـ SQL والـ RLS.
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Wizard Prev / Next Footer Buttons -->
+                <div class="flex items-center justify-between gap-3 pt-1">
+                    <button id="prevStepBtn" type="button" class="invisible inline-flex items-center gap-2 rounded-2xl bg-white hover:bg-slate-100 border border-slate-200 px-5 py-3 text-sm font-bold text-slate-700 transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                        </svg>
+                        <span>السابق</span>
+                    </button>
+
+                    <button id="nextStepBtn" type="button" class="inline-flex items-center gap-2 rounded-2xl bg-brandOrange-500 hover:bg-brandOrange-600 px-7 py-3 text-sm font-black text-white shadow-md shadow-orange-500/25 transition-all active:scale-95">
+                        <span id="nextStepLabel">التالي: الشكل والأنيميشن</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+                        </svg>
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- ============================================================== -->
+            <!-- ============== LIVE OUTPUT & SUPABASE GUIDE COLUMN =========== -->
+            <!-- ============================================================== -->
+            <div class="lg:col-span-5 lg:sticky lg:top-20 space-y-4">
+                <div class="rounded-3xl bg-white border border-slate-200 shadow-lg shadow-slate-200/60 overflow-hidden">
+
+                    <!-- Output Tabs Header -->
+                    <div class="bg-slate-50 border-b border-slate-200 p-2 flex items-center gap-1.5">
+                        <button id="outTabPrompt" type="button" class="flex-1 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-extrabold transition-all bg-brandBlue-600 text-white shadow-sm">
+                            ✨ البرومبت الجاهز
+                        </button>
+                        <button id="outTabSupabase" type="button" class="flex-1 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-extrabold transition-all text-slate-600 hover:bg-slate-200/70 flex items-center justify-center gap-1.5">
+                            <span>🗄️ دليل Supabase &amp; SQL</span>
+                            <span id="supabaseActiveBadge" class="hidden h-2 w-2 rounded-full bg-brandOrange-500"></span>
+                        </button>
+                    </div>
+
+                    <!-- ==================== OUTPUT TAB 1: PROMPT ==================== -->
+                    <div id="promptOutputPane" class="p-4 sm:p-5 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="inline-flex rounded-xl bg-slate-100 p-1">
+                                <button id="langEnBtn" type="button" class="rounded-lg px-3 py-1 text-xs font-bold bg-white text-brandBlue-700 shadow-sm transition-all">
+                                    إنجليزي (أدق للـ AI)
+                                </button>
+                                <button id="langArBtn" type="button" class="rounded-lg px-3 py-1 text-xs font-bold text-slate-500 hover:text-slate-800 transition-all">
+                                    عربي
+                                </button>
+                            </div>
+                            <span id="promptStats" class="text-[11px] font-mono text-slate-400">0 كلمة</span>
+                        </div>
+
+                        <textarea id="generatedPromptBox" readonly rows="17" dir="ltr" class="w-full rounded-2xl bg-slate-900 text-slate-100 p-4 text-xs sm:text-[13px] leading-relaxed font-mono focus:outline-none resize-none border border-slate-800"></textarea>
+
+                        <button id="copyPromptBtn" type="button" class="w-full flex items-center justify-center gap-2 rounded-2xl bg-brandOrange-500 hover:bg-brandOrange-600 px-5 py-3.5 text-sm font-black text-white shadow-lg shadow-orange-500/25 transition-all active:scale-[0.98]">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                            </svg>
+                            <span>نسخ البرومبت بالكامل</span>
+                        </button>
+                    </div>
+
+                    <!-- ==================== OUTPUT TAB 2: SUPABASE GUIDE ==================== -->
+                    <div id="supabaseOutputPane" class="hidden p-4 sm:p-5 space-y-4 max-h-[680px] overflow-y-auto">
+                        <!-- Dynamically populated by JS -->
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ====================================================================== -->
+    <!-- ========================== JAVASCRIPT ENGINE ========================= -->
+    <!-- ====================================================================== -->
+    <script>
+        // =====================================================================
+        // 1. PRESET DATA CATALOG
+        // =====================================================================
+        const PROJECT_TYPES = [
+            { id: 'portfolio', icon: '💼', label: 'بورتفوليو شخصي', en: 'Personal Portfolio Website', suggestDb: false },
+            { id: 'landing', icon: '🚀', label: 'صفحة هبوط', en: 'High-Converting Landing Page', suggestDb: false },
+            { id: 'ecommerce', icon: '🛒', label: 'متجر إلكتروني', en: 'E-Commerce Online Store', suggestDb: true },
+            { id: 'clinic', icon: '🏥', label: 'عيادة / حجز مواعيد', en: 'Clinic & Appointment Booking System', suggestDb: true },
+            { id: 'saas', icon: '⚡', label: 'تطبيق SaaS / أداة', en: 'SaaS Web Application', suggestDb: true },
+            { id: 'dashboard', icon: '📊', label: 'لوحة تحكم', en: 'Admin Analytics Dashboard', suggestDb: true },
+            { id: 'custom', icon: '✏️', label: 'أخرى (اكتب بنفسك)', en: 'Custom', suggestDb: false }
+        ];
+
+        const SITE_LANGS = [
+            { id: 'ar', label: 'عربي (RTL)', en: 'Arabic (RTL layout)' },
+            { id: 'en', label: 'إنجليزي (LTR)', en: 'English (LTR layout)' },
+            { id: 'both', label: 'عربي + إنجليزي', en: 'Bilingual Arabic (RTL) & English (LTR) with language switcher' },
+            { id: 'custom', label: 'أخرى ✏️', en: 'Custom' }
+        ];
+
+        const THEME_MODES = [
+            { id: 'light', label: 'فاتح (Light)', en: 'Clean Modern Light Mode' },
+            { id: 'dark', label: 'داكن (Dark)', en: 'Sleek Premium Dark Mode' },
+            { id: 'toggle', label: 'الاتنين (زرار تبديل)', en: 'Light & Dark Mode with theme toggle' },
+            { id: 'custom', label: 'أخرى ✏️', en: 'Custom' }
+        ];
+
+        const PALETTES = [
+            { id: 'blue-orange', label: 'أزرق + برتقالي + أبيض', dots: ['#2563eb', '#f97316', '#f8fafc'], en: 'Crisp White background, Royal Blue (#2563EB) primary, and Vibrant Orange (#F97316) accents' },
+            { id: 'navy-sky', label: 'كحلي + سماوي', dots: ['#0f172a', '#0ea5e9', '#e2e8f0'], en: 'Deep Navy (#0F172A) with Sky Blue (#0EA5E9) accents' },
+            { id: 'emerald-clean', label: 'أخضر طبيعي + أبيض', dots: ['#059669', '#10b981', '#ffffff'], en: 'Fresh White with Emerald Green (#059669) primary accents' },
+            { id: 'dark-gold', label: 'أسود + ذهبي فاخر', dots: ['#09090b', '#eab308', '#27272a'], en: 'Luxury Obsidian Black (#09090B) with Warm Gold (#EAB308) accents' },
+            { id: 'indigo-violet', label: 'بنفسجي عصري', dots: ['#4f46e5', '#9333ea', '#f5f3ff'], en: 'Modern Indigo (#4F46E5) and Violet (#9333EA) gradients' },
+            { id: 'custom', label: 'أخرى (اكتب ألوانك) ✏️', dots: [], en: 'Custom' }
+        ];
+
+        const FONTS_AR = [
+            { id: 'Cairo', label: 'Cairo (عصري ومشهور)', en: 'Cairo (Google Fonts)' },
+            { id: 'Tajawal', label: 'Tajawal (ناعم وبسيط)', en: 'Tajawal (Google Fonts)' },
+            { id: 'IBM Plex Sans Arabic', label: 'IBM Plex Arabic (احترافي)', en: 'IBM Plex Sans Arabic (Google Fonts)' },
+            { id: 'Readex Pro', label: 'Readex Pro (هندسي شيك)', en: 'Readex Pro (Google Fonts)' },
+            { id: 'custom', label: 'أخرى (ملعبك/فرانكو...) ✏️', en: 'Custom' }
+        ];
+
+        const FONTS_EN = [
+            { id: 'Inter', label: 'Inter (نظيف وقياسي)', en: 'Inter (Google Fonts)' },
+            { id: 'Plus Jakarta Sans', label: 'Plus Jakarta Sans', en: 'Plus Jakarta Sans (Google Fonts)' },
+            { id: 'Space Grotesk', label: 'Space Grotesk (تقني)', en: 'Space Grotesk (Google Fonts)' },
+            { id: 'Poppins', label: 'Poppins (ودود وعصري)', en: 'Poppins (Google Fonts)' },
+            { id: 'custom', label: 'أخرى (اكتب الخط) ✏️', en: 'Custom' }
+        ];
+
+        const ANIMATION_STYLES = [
+            { id: 'standard', icon: '⚡', label: 'موقع عادي وسريع', desc: 'بدون أنيميشن تقيل، أداء فوري وبسيط', en: 'Clean, fast standard UI with minimal subtle hover transitions' },
+            { id: 'smooth', icon: '✨', label: 'أنيميشن ناعم', desc: 'حركات ظهور خفيفة وتفاعل شيك للكروت', en: 'Smooth micro-interactions and subtle scroll-reveal animations' },
+            { id: 'scroll_cinematic', icon: '🎬', label: 'Scroll Animation سينمائي', desc: 'تحريك فريمات مع السكرول (هترفق الفولدر)', en: 'Cinematic Scroll-Driven Frame Animation using HTML5 Canvas' },
+            { id: 'custom', icon: '✏️', label: 'أخرى (اكتب بنفسك)', desc: 'اوصف الحركة اللي في دماغك', en: 'Custom' }
+        ];
+
+        const SECTIONS_BY_TYPE = {
+            portfolio: ['واجهة رئيسية (Hero)', 'نبذة عني', 'معرض الأعمال', 'المهارات والخبرات', 'آراء العملاء', 'تواصل معي + CV'],
+            landing: ['واجهة رئيسية (Hero)', 'المميزات والحلول', 'كيف يعمل', 'الأسعار والباقات', 'آراء العملاء', 'الأسئلة الشائعة (FAQ)', 'فورم تواصل / حجز'],
+            ecommerce: ['واجهة وعروض (Hero)', 'أقسام المنتجات + فلترة', 'صفحة تفاصيل المنتج', 'سلة المشتريات (Cart)', 'إتمام الطلب (Checkout)', 'تتبع الطلبات'],
+            clinic: ['واجهة رئيسية (Hero)', 'التخصصات والخدمات', 'عن الطبيب / الفريق', 'نظام حجز المواعيد', 'آراء المرضى', 'الموقع وساعات العمل'],
+            saas: ['واجهة رئيسية (Hero)', 'المميزات التفاعلية', 'مساحة العمل الرئيسية', 'باقات الاشتراك', 'الأسئلة الشائعة', 'إعدادات الحساب'],
+            dashboard: ['ملخص الإحصائيات (KPIs)', 'رسوم بيانية (Charts)', 'جدول إدارة البيانات', 'البحث والفلترة', 'التقارير والتصدير', 'إدارة الصلاحيات'],
+            custom: ['واجهة رئيسية (Hero)', 'المميزات', 'المحتوى الرئيسي', 'آراء المستخدمين', 'الأسئلة الشائعة', 'تواصل معنا']
+        };
+
+        const STATIC_CONTACTS = [
+            { id: 'whatsapp', label: '💬 واتساب مباشرة', en: 'Direct WhatsApp click-to-chat integration' },
+            { id: 'email', label: '📧 إيميل / Formspree', en: 'Email contact form (Formspree / mailto)' },
+            { id: 'none', label: 'بدون فورم', en: 'No contact form needed' },
+            { id: 'custom', label: 'أخرى ✏️', en: 'Custom' }
+        ];
+
+        const DB_PROVIDERS = [
+            { id: 'supabase', label: 'Supabase (موصى به)', en: 'Supabase (PostgreSQL + Auth + Storage + RLS)' },
+            { id: 'firebase', label: 'Firebase', en: 'Firebase (Firestore + Auth)' },
+            { id: 'localstorage', label: 'LocalStorage (محلي)', en: 'Browser LocalStorage (No external server)' },
+            { id: 'custom', label: 'أخرى ✏️', en: 'Custom' }
+        ];
+
+        const AUTH_OPTIONS = [
+            { id: 'none', label: 'بدون تسجيل دخول', en: 'No authentication required' },
+            { id: 'email', label: 'إيميل وباسورد', en: 'Email & Password authentication' },
+            { id: 'google', label: 'حساب جوجل فقط', en: 'Google OAuth sign-in' },
+            { id: 'email_google', label: 'إيميل + جوجل', en: 'Email/Password AND Google OAuth sign-in' },
+            { id: 'custom', label: 'أخرى ✏️', en: 'Custom' }
+        ];
+
+        const STORAGE_OPTIONS = [
+            { id: 'no', label: 'لأ، بدون رفع ملفات', en: 'No file uploads needed' },
+            { id: 'yes', label: 'أيوه، رفع صور/ملفات', en: 'Yes, image/file uploads using Supabase Storage bucket named "uploads"' }
+        ];
+
+        const ADMIN_OPTIONS = [
+            { id: 'no', label: 'لأ، بدون لوحة أدمن', en: 'No admin panel needed' },
+            { id: 'yes', label: 'أيوه، لوحة تحكم CRUD', en: 'Yes, protected Admin Dashboard with full CRUD operations' }
+        ];
+
+        const PLATFORMS = [
+            { id: 'lovable', icon: '💜', label: 'Lovable', tech: 'React + Vite + TypeScript + Tailwind CSS + Supabase SDK' },
+            { id: 'bolt', icon: '⚡', label: 'Bolt.new', tech: 'React + Vite + Tailwind CSS + Lucide Icons' },
+            { id: 'cursor', icon: '💻', label: 'Cursor / VS Code', tech: 'Next.js (App Router) + TypeScript + Tailwind CSS + Supabase SSR' },
+            { id: 'v0', icon: '▲', label: 'v0 by Vercel', tech: 'Next.js + Tailwind CSS + shadcn/ui' },
+            { id: 'gemini', icon: '✨', label: 'Gemini (ملف واحد)', tech: 'Single self-contained HTML file (Tailwind CDN + Vanilla JS)' },
+            { id: 'custom', icon: '✏️', label: 'أخرى (اكتب بنفسك)', tech: 'Custom' }
+        ];
+
+        // =====================================================================
+        // 2. SMART TABLE CATALOG WITH TAILORED PER-TABLE RLS QUESTIONS
+        // =====================================================================
+        const TABLE_CATALOG = [
+            {
+                id: 'profiles',
+                icon: '👤',
+                label: 'المستخدمين (profiles)',
+                defaultFor: ['saas', 'dashboard', 'ecommerce'],
+                sql: `create table public.profiles (\n  id uuid references auth.users on delete cascade primary key,\n  full_name text,\n  phone text,\n  role text default 'user',\n  created_at timestamptz default now()\n);`,
+                questions: [
+                    {
+                        key: 'read',
+                        title: 'مين يقدر يشوف بيانات المستخدمين (profiles)؟',
+                        defaultVal: 'owner_admin',
+                        options: [
+                            { id: 'owner_admin', label: '🔒 كل مستخدم يشوف ملفه بس + الأدمن', en: 'Users view only their own profile; Admin views all', usesAdmin: true },
+                            { id: 'auth_all', label: '👥 كل المسجلين دخول يشوفوا بعض', en: 'All authenticated users can view profiles', usesAdmin: false },
+                            { id: 'public', label: '🌍 عام لأي زائر', en: 'Publicly readable by anyone', usesAdmin: false }
+                        ]
+                    },
+                    {
+                        key: 'write',
+                        title: 'مين يقدر يعدّل بيانات البروفايل؟',
+                        defaultVal: 'owner_admin',
+                        options: [
+                            { id: 'owner_admin', label: '🔒 صاحب الحساب فقط + الأدمن', en: 'Users update only their own profile; Admin manages all', usesAdmin: true },
+                            { id: 'admin_only', label: '🛡️ الأدمن فقط', en: 'Admin only can modify profiles', usesAdmin: true }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'products',
+                icon: '📦',
+                label: 'المنتجات (products)',
+                defaultFor: ['ecommerce'],
+                sql: `create table public.products (\n  id uuid default gen_random_uuid() primary key,\n  name text not null,\n  description text,\n  price numeric(10,2) not null,\n  image_url text,\n  category text,\n  in_stock boolean default true,\n  created_at timestamptz default now()\n);`,
+                questions: [
+                    {
+                        key: 'read',
+                        title: 'مين يقدر يشوف المنتجات والأسعار؟',
+                        defaultVal: 'public',
+                        options: [
+                            { id: 'public', label: '🌍 أي زائر للموقع (الطبيعي للمتجر)', en: 'Anyone (public storefront)', usesAdmin: false },
+                            { id: 'auth_only', label: '🔑 المسجلين دخول فقط', en: 'Authenticated users only', usesAdmin: false }
+                        ]
+                    },
+                    {
+                        key: 'write',
+                        title: 'مين يقدر يضيف أو يعدّل أو يمسح المنتجات؟',
+                        defaultVal: 'admin_only',
+                        options: [
+                            { id: 'admin_only', label: '🔒 الأدمن فقط (أأمن اختيار)', en: 'Admin ONLY can insert/update/delete products', usesAdmin: true },
+                            { id: 'auth_only', label: '👥 أي مستخدم مسجّل دخول (سوق مفتوح)', en: 'Any authenticated user can manage products', usesAdmin: false }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'orders',
+                icon: '🛍️',
+                label: 'الطلبات (orders)',
+                defaultFor: ['ecommerce'],
+                sql: `create table public.orders (\n  id uuid default gen_random_uuid() primary key,\n  user_id uuid references auth.users on delete set null,\n  customer_name text not null,\n  customer_phone text not null,\n  address text,\n  items jsonb not null default '[]'::jsonb,\n  total_price numeric(10,2) not null,\n  status text default 'pending',\n  created_at timestamptz default now()\n);`,
+                questions: [
+                    {
+                        key: 'insert',
+                        title: 'مين يقدر يعمل طلب شراء جديد؟',
+                        defaultVal: 'public',
+                        options: [
+                            { id: 'public', label: '🌍 أي زائر (حتى بدون حساب)', en: 'Any visitor (guest checkout allowed)', usesAdmin: false },
+                            { id: 'auth_only', label: '🔑 لازم يسجّل دخول الأول', en: 'Authenticated users only (linked to auth.uid())', usesAdmin: false }
+                        ]
+                    },
+                    {
+                        key: 'read',
+                        title: 'مين يقدر يشوف تفاصيل الطلبات؟',
+                        defaultVal: 'owner_admin',
+                        options: [
+                            { id: 'admin_only', label: '🔒 الأدمن فقط (العميل يطلب بس)', en: 'Admin ONLY can read/update/delete orders', usesAdmin: true },
+                            { id: 'owner_admin', label: '👤 كل عميل يشوف طلباته بس + الأدمن يشوف الكل', en: 'Users view only their own orders (auth.uid() = user_id); Admin views/updates all', usesAdmin: true }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'appointments',
+                icon: '📅',
+                label: 'الحجوزات والمواعيد (appointments)',
+                defaultFor: ['clinic'],
+                sql: `create table public.appointments (\n  id uuid default gen_random_uuid() primary key,\n  user_id uuid references auth.users on delete set null,\n  patient_name text not null,\n  phone text not null,\n  service_type text,\n  appointment_date timestamptz not null,\n  notes text,\n  status text default 'pending',\n  created_at timestamptz default now()\n);`,
+                questions: [
+                    {
+                        key: 'insert',
+                        title: 'مين يقدر يحجز موعد؟',
+                        defaultVal: 'public',
+                        options: [
+                            { id: 'public', label: '🌍 أي زائر يقدر يحجز مباشرة', en: 'Any visitor can book an appointment', usesAdmin: false },
+                            { id: 'auth_only', label: '🔑 المسجلين دخول فقط', en: 'Only authenticated users can book', usesAdmin: false }
+                        ]
+                    },
+                    {
+                        key: 'read',
+                        title: 'مين يقدر يشوف جدول الحجوزات وبيانات المرضى؟',
+                        defaultVal: 'admin_only',
+                        options: [
+                            { id: 'admin_only', label: '🔒 الأدمن / الطبيب فقط (حفاظاً على الخصوصية)', en: 'Admin ONLY can view/update/delete appointments', usesAdmin: true },
+                            { id: 'owner_admin', label: '👤 صاحب الحجز يشوف مواعيده بس + الأدمن يشوف الكل', en: 'Users view only their own appointments; Admin manages all', usesAdmin: true }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'messages',
+                icon: '📩',
+                label: 'رسائل التواصل (messages)',
+                defaultFor: ['landing', 'portfolio'],
+                sql: `create table public.messages (\n  id uuid default gen_random_uuid() primary key,\n  user_id uuid references auth.users on delete set null,\n  sender_name text not null,\n  sender_email text,\n  phone text,\n  message text not null,\n  is_read boolean default false,\n  created_at timestamptz default now()\n);`,
+                questions: [
+                    {
+                        key: 'insert',
+                        title: 'مين يقدر يبعت رسالة تواصل؟',
+                        defaultVal: 'public',
+                        options: [
+                            { id: 'public', label: '🌍 أي زائر يقدر يبعت رسالة', en: 'Any visitor can submit a contact message', usesAdmin: false },
+                            { id: 'auth_only', label: '🔑 المسجلين دخول فقط', en: 'Only authenticated users can send messages', usesAdmin: false }
+                        ]
+                    },
+                    {
+                        key: 'read',
+                        title: 'مين يقدر يشوف الرسائل اللي وصلت؟',
+                        defaultVal: 'admin_only',
+                        options: [
+                            { id: 'admin_only', label: '🔒 الأدمن فقط (أأمن اختيار)', en: 'Admin ONLY can read/update/delete messages', usesAdmin: true },
+                            { id: 'owner_admin', label: '👤 صاحب الرسالة يشوف رسائله + الأدمن', en: 'Users view their own sent messages; Admin views all', usesAdmin: true }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'posts',
+                icon: '📝',
+                label: 'المقالات / المحتوى (posts)',
+                defaultFor: ['dashboard'],
+                sql: `create table public.posts (\n  id uuid default gen_random_uuid() primary key,\n  author_id uuid references auth.users on delete set null,\n  title text not null,\n  slug text unique,\n  content text not null,\n  cover_image text,\n  published boolean default true,\n  created_at timestamptz default now()\n);`,
+                questions: [
+                    {
+                        key: 'read',
+                        title: 'مين يقدر يقرأ المقالات والمحتوى؟',
+                        defaultVal: 'public',
+                        options: [
+                            { id: 'public', label: '🌍 أي زائر للموقع', en: 'Anyone can read published posts', usesAdmin: false },
+                            { id: 'auth_only', label: '🔑 المشتركين المسجلين دخول فقط', en: 'Only authenticated members can read posts', usesAdmin: false }
+                        ]
+                    },
+                    {
+                        key: 'write',
+                        title: 'مين يقدر ينشر ويعدّل المقالات؟',
+                        defaultVal: 'admin_only',
+                        options: [
+                            { id: 'admin_only', label: '🔒 الأدمن فقط', en: 'Admin ONLY can create/edit/delete posts', usesAdmin: true },
+                            { id: 'owner_admin', label: '✍️ المسجلين دخول (كل كاتب يعدّل مقالاته بس + الأدمن)', en: 'Authenticated users can create posts and edit/delete only their own; Admin manages all', usesAdmin: true }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'workspace_items',
+                icon: '⚡',
+                label: 'بيانات ومشاريع المستخدمين (items)',
+                defaultFor: ['saas'],
+                sql: `create table public.workspace_items (\n  id uuid default gen_random_uuid() primary key,\n  user_id uuid references auth.users on delete cascade not null,\n  title text not null,\n  data jsonb default '{}'::jsonb,\n  status text default 'active',\n  created_at timestamptz default now()\n);`,
+                questions: [
+                    {
+                        key: 'access',
+                        title: 'مين يقدر يشوف ويعدّل بيانات مساحة العمل (workspace_items)؟',
+                        defaultVal: 'owner_only',
+                        options: [
+                            { id: 'owner_only', label: '🔒 كل مستخدم يشوف ويعدّل بياناته الخاصة بس (SaaS قياسي)', en: 'Strict user isolation: each authenticated user can ONLY CRUD their own rows (auth.uid() = user_id)', usesAdmin: false },
+                            { id: 'owner_admin', label: '👤 كل مستخدم لبياناته + الأدمن يشوف الكل', en: 'Users CRUD their own rows; Admin can view/manage all rows', usesAdmin: true }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        const STORAGE_RLS_QUESTIONS = [
+            {
+                key: 'read',
+                title: 'مين يقدر يشوف الصور والملفات المرفوعة في (uploads)؟',
+                defaultVal: 'public',
+                options: [
+                    { id: 'public', label: '🌍 أي زائر (مناسب لصور المنتجات والموقع)', en: 'Public read (SELECT) for everyone', usesAdmin: false },
+                    { id: 'auth_only', label: '🔑 المسجلين دخول فقط (ملفات خاصة)', en: 'Authenticated users only can view files', usesAdmin: false }
+                ]
+            },
+            {
+                key: 'write',
+                title: 'مين يقدر يرفع أو يمسح صور جوه (uploads)؟',
+                defaultVal: 'admin_only',
+                options: [
+                    { id: 'admin_only', label: '🔒 الأدمن فقط (أأمن اختيار ضد السبام)', en: 'Admin ONLY can upload/update/delete files in "uploads"', usesAdmin: true },
+                    { id: 'auth_only', label: '🔑 أي مستخدم مسجّل دخول', en: 'Authenticated users can upload/delete files in "uploads"', usesAdmin: false }
+                ]
+            }
+        ];
+
+        // =====================================================================
+        // 3. APPLICATION STATE
+        // =====================================================================
+        const getDefaultState = () => ({
+            step: 1,
+            outputTab: 'prompt',
+            promptLang: 'en',
+
+            // Step 1
+            projectName: '',
+            projectSummary: '',
+            projectType: 'ecommerce',
+            customProjectType: '',
+            siteLang: 'ar',
+            customSiteLang: '',
+
+            // Step 2
+            themeMode: 'light',
+            customThemeMode: '',
+            palette: 'blue-orange',
+            customPalette: '',
+            font: 'Cairo',
+            customFont: '',
+            animation: 'smooth',
+            customAnimation: '',
+            sections: [...SECTIONS_BY_TYPE.ecommerce],
+            customSections: '',
+
+            // Step 3
+            needDb: 'yes',
+            staticContact: 'whatsapp',
+            customStaticContact: '',
+            dbProvider: 'supabase',
+            customDbProvider: '',
+            auth: 'email',
+            customAuth: '',
+            storage: 'yes',
+            admin: 'yes',
+            tables: ['profiles', 'products', 'orders'],
+            customTables: '',
+            adminEmail: '',
+            // Dynamic per-table RLS choices: { tableId: { qKey: optionId } }
+            rlsRules: {
+                profiles: { read: 'owner_admin', write: 'owner_admin' },
+                products: { read: 'public', write: 'admin_only' },
+                orders: { insert: 'public', read: 'owner_admin' },
+                appointments: { insert: 'public', read: 'admin_only' },
+                messages: { insert: 'public', read: 'admin_only' },
+                posts: { read: 'public', write: 'admin_only' },
+                workspace_items: { access: 'owner_only' },
+                __storage__: { read: 'public', write: 'admin_only' },
+                __custom__: { read: 'admin_only', write: 'admin_only' }
+            },
+            customPermissions: '',
+
+            // Step 4
+            platform: 'lovable',
+            customPlatform: '',
+            extraNotes: ''
+        });
+
+        let state = getDefaultState();
+
+        // =====================================================================
+        // 4. INLINE TOAST HELPER (No alert/confirm)
+        // =====================================================================
+        let toastTimer = null;
+        function showToast(msg, actions = []) {
+            const bar = document.getElementById('toastBar');
+            const msgEl = document.getElementById('toastMessage');
+            const btnsEl = document.getElementById('toastButtons');
+
+            msgEl.textContent = msg;
+            btnsEl.innerHTML = '';
+
+            actions.forEach(act => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.textContent = act.label;
+                b.className = act.primary
+                    ? 'rounded-lg bg-brandOrange-500 hover:bg-brandOrange-600 px-3 py-1 text-xs font-bold text-white'
+                    : 'rounded-lg bg-white/15 hover:bg-white/25 px-3 py-1 text-xs font-bold text-white';
+                b.onclick = () => {
+                    bar.classList.add('hidden');
+                    if (act.onClick) act.onClick();
+                };
+                btnsEl.appendChild(b);
+            });
+
+            bar.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            if (actions.length === 0) {
+                toastTimer = setTimeout(() => bar.classList.add('hidden'), 2600);
+            }
+        }
+
+        // =====================================================================
+        // 5. STEPPER NAVIGATION
+        // =====================================================================
+        const STEP_NEXT_LABELS = {
+            1: 'التالي: الشكل والأنيميشن',
+            2: 'التالي: الداتابيز و RLS',
+            3: 'التالي: المنصة واللمسات',
+            4: 'نسخ البرومبت الجاهز ✨'
+        };
+
+        function goToStep(stepNum) {
+            state.step = Math.min(Math.max(stepNum, 1), 4);
+
+            // Toggle panels
+            document.querySelectorAll('.step-panel').forEach((panel, idx) => {
+                if (idx + 1 === state.step) {
+                    panel.classList.remove('hidden');
+                } else {
+                    panel.classList.add('hidden');
+                }
+            });
+
+            // Update stepper buttons safely
+            document.querySelectorAll('.step-nav-btn').forEach(btn => {
+                const s = parseInt(btn.dataset.step, 10);
+                const badge = btn.querySelector('.step-badge');
+                const title = btn.querySelector('.step-title');
+
+                if (s === state.step) {
+                    btn.className = 'step-nav-btn rounded-2xl p-3 text-right border-2 transition-all bg-white border-brandBlue-500 shadow-sm';
+                    if (badge) badge.className = 'step-badge flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brandBlue-600 text-xs font-black text-white';
+                    if (title) title.className = 'step-title text-xs sm:text-sm font-extrabold text-brandBlue-900 truncate';
+                } else if (s < state.step) {
+                    btn.className = 'step-nav-btn rounded-2xl p-3 text-right border-2 transition-all bg-brandOrange-50/40 border-brandOrange-500/40 hover:border-brandOrange-500';
+                    if (badge) badge.className = 'step-badge flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brandOrange-500 text-xs font-black text-white';
+                    if (title) title.className = 'step-title text-xs sm:text-sm font-extrabold text-brandBlue-900 truncate';
+                } else {
+                    btn.className = 'step-nav-btn rounded-2xl p-3 text-right border-2 transition-all bg-white border-slate-200 hover:border-brandBlue-100';
+                    if (badge) badge.className = 'step-badge flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-xs font-black text-slate-500';
+                    if (title) title.className = 'step-title text-xs sm:text-sm font-extrabold text-slate-700 truncate';
+                }
+            });
+
+            // Prev / Next button states
+            const prevBtn = document.getElementById('prevStepBtn');
+            const nextLabel = document.getElementById('nextStepLabel');
+            prevBtn.classList.toggle('invisible', state.step === 1);
+            nextLabel.textContent = STEP_NEXT_LABELS[state.step];
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.querySelectorAll('.step-nav-btn').forEach(btn => {
+            btn.addEventListener('click', () => goToStep(parseInt(btn.dataset.step, 10)));
+        });
+        document.getElementById('prevStepBtn').addEventListener('click', () => goToStep(state.step - 1));
+        document.getElementById('nextStepBtn').addEventListener('click', () => {
+            if (state.step < 4) {
+                goToStep(state.step + 1);
+            } else {
+                copyTextToClipboard(document.getElementById('generatedPromptBox').value, 'تم نسخ البرومبت الجاهز بنجاح! ✨');
+            }
+        });
+
+        // =====================================================================
+        // 6. DYNAMIC UI RENDERERS
+        // =====================================================================
+        function renderSingleGrid(containerId, items, activeId, onSelect, orangeStyle = false) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            container.innerHTML = '';
+
+            items.forEach(item => {
+                const isSelected = item.id === activeId;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `opt-card rounded-2xl p-3 text-right flex flex-col justify-center gap-1 ${isSelected ? (orangeStyle ? 'selected-orange' : 'selected') : ''}`;
+
+                let inner = `<div class="flex items-center gap-2">`;
+                if (item.icon) inner += `<span class="text-base leading-none">${item.icon}</span>`;
+                inner += `<span class="text-xs sm:text-[13px] font-extrabold ${isSelected ? 'text-brandBlue-900' : 'text-slate-700'}">${item.label}</span>`;
+                inner += `</div>`;
+
+                if (item.dots && item.dots.length > 0) {
+                    inner += `<div class="flex items-center gap-1.5 mt-1">`;
+                    item.dots.forEach(c => {
+                        inner += `<span class="h-3.5 w-3.5 rounded-full border border-slate-300" style="background:${c}"></span>`;
+                    });
+                    inner += `</div>`;
+                }
+
+                if (item.desc) {
+                    inner += `<p class="text-[11px] text-slate-500 leading-snug mt-0.5">${item.desc}</p>`;
+                }
+
+                btn.innerHTML = inner;
+                btn.onclick = () => onSelect(item.id);
+                container.appendChild(btn);
+            });
+        }
+
+        function renderAllControls() {
+            // --- STEP 1 ---
+            renderSingleGrid('projectTypeGrid', PROJECT_TYPES, state.projectType, (id) => {
+                state.projectType = id;
+                const pt = PROJECT_TYPES.find(x => x.id === id);
+
+                // Smart auto-adapt sections & DB suggestion
+                state.sections = [...(SECTIONS_BY_TYPE[id] || SECTIONS_BY_TYPE.custom)];
+                if (pt) {
+                    state.needDb = pt.suggestDb ? 'yes' : 'no';
+                    if (pt.suggestDb) {
+                        const suggested = TABLE_CATALOG.filter(t => t.defaultFor.includes(id)).map(t => t.id);
+                        if (suggested.length > 0) state.tables = suggested;
+                    }
+                }
+                renderAllControls();
+                updateOutputs();
+            });
+            document.getElementById('customProjectTypeWrap').classList.toggle('hidden', state.projectType !== 'custom');
+
+            renderSingleGrid('siteLangGrid', SITE_LANGS, state.siteLang, (id) => {
+                state.siteLang = id;
+                // Auto-switch default font to match language
+                if (id === 'en' && FONTS_AR.some(f => f.id === state.font)) {
+                    state.font = 'Inter';
+                } else if (id !== 'en' && FONTS_EN.some(f => f.id === state.font)) {
+                    state.font = 'Cairo';
+                }
+                renderAllControls();
+                updateOutputs();
+            });
+            document.getElementById('customSiteLangWrap').classList.toggle('hidden', state.siteLang !== 'custom');
+
+            // --- STEP 2 ---
+            renderSingleGrid('themeModeGrid', THEME_MODES, state.themeMode, (id) => {
+                state.themeMode = id;
+                renderAllControls();
+                updateOutputs();
+            });
+            document.getElementById('customThemeModeWrap').classList.toggle('hidden', state.themeMode !== 'custom');
+
+            renderSingleGrid('paletteGrid', PALETTES, state.palette, (id) => {
+                state.palette = id;
+                renderAllControls();
+                updateOutputs();
+            }, true);
+            document.getElementById('customPaletteWrap').classList.toggle('hidden', state.palette !== 'custom');
+
+            const fontList = state.siteLang === 'en' ? FONTS_EN : FONTS_AR;
+            renderSingleGrid('fontGrid', fontList, state.font, (id) => {
+                state.font = id;
+                renderAllControls();
+                updateOutputs();
+            });
+            document.getElementById('customFontWrap').classList.toggle('hidden', state.font !== 'custom');
+
+            renderSingleGrid('animationGrid', ANIMATION_STYLES, state.animation, (id) => {
+                state.animation = id;
+                renderAllControls();
+                updateOutputs();
+            }, true);
+            document.getElementById('scrollAnimNote').classList.toggle('hidden', state.animation !== 'scroll_cinematic');
+            document.getElementById('customAnimationWrap').classList.toggle('hidden', state.animation !== 'custom');
+
+            // Sections multi-select chips
+            const secContainer = document.getElementById('sectionsChips');
+            secContainer.innerHTML = '';
+            const availableSections = SECTIONS_BY_TYPE[state.projectType] || SECTIONS_BY_TYPE.custom;
+            availableSections.forEach(sec => {
+                const active = state.sections.includes(sec);
+                const chip = document.createElement('button');
+                chip.type = 'button';
+                chip.className = `chip-btn rounded-xl px-3 py-1.5 text-xs font-bold ${active ? 'selected' : ''}`;
+                chip.textContent = (active ? '✓ ' : '+ ') + sec;
+                chip.onclick = () => {
+                    if (active) state.sections = state.sections.filter(s => s !== sec);
+                    else state.sections.push(sec);
+                    renderAllControls();
+                    updateOutputs();
+                };
+                secContainer.appendChild(chip);
+            });
+
+            // --- STEP 3 ---
+            const ptObj = PROJECT_TYPES.find(x => x.id === state.projectType);
+            const adviceEl = document.getElementById('dbSmartAdvice');
+            if (ptObj && !ptObj.suggestDb) {
+                adviceEl.innerHTML = `بما إنك اخترت <strong>${ptObj.label}</strong>، فغالباً مش محتاج داتابيز ويكون موقع ثابت (Static) أسرعلك — إلا لو حابب تحفظ رسائل أو تعرض أعمالك من لوحة تحكم.`;
+            } else {
+                adviceEl.innerHTML = `بما إنك اخترت <strong>${ptObj ? ptObj.label : 'موقع ديناميكي'}</strong>، فننصحك بشدة تستخدم <strong>Supabase</strong> عشان تحفظ البيانات وتضيف حماية RLS حقيقية.`;
+            }
+
+            document.querySelectorAll('.need-db-btn').forEach(btn => {
+                const isSel = btn.dataset.needDb === state.needDb;
+                btn.classList.toggle('selected', isSel);
+            });
+
+            document.getElementById('staticBranch').classList.toggle('hidden', state.needDb !== 'no');
+            document.getElementById('databaseBranch').classList.toggle('hidden', state.needDb !== 'yes');
+
+            // Static branch options
+            renderSingleGrid('staticContactGrid', STATIC_CONTACTS, state.staticContact, (id) => {
+                state.staticContact = id;
+                renderAllControls();
+                updateOutputs();
+            });
+            document.getElementById('customStaticContactWrap').classList.toggle('hidden', state.staticContact !== 'custom');
+
+            // Database branch options
+            renderSingleGrid('dbProviderGrid', DB_PROVIDERS, state.dbProvider, (id) => {
+                state.dbProvider = id;
+                renderAllControls();
+                updateOutputs();
+            });
+            document.getElementById('customDbProviderWrap').classList.toggle('hidden', state.dbProvider !== 'custom');
+
+            renderSingleGrid('authGrid', AUTH_OPTIONS, state.auth, (id) => {
+                state.auth = id;
+                renderAllControls();
+                updateOutputs();
+            });
+            document.getElementById('customAuthWrap').classList.toggle('hidden', state.auth !== 'custom');
+
+            renderSingleGrid('storageGrid', STORAGE_OPTIONS, state.storage, (id) => {
+                state.storage = id;
+                renderAllControls();
+                updateOutputs();
+            }, true);
+
+            renderSingleGrid('adminGrid', ADMIN_OPTIONS, state.admin, (id) => {
+                state.admin = id;
+                renderAllControls();
+                updateOutputs();
+            }, true);
+
+            // Tables chips
+            const tblContainer = document.getElementById('tablesChips');
+            tblContainer.innerHTML = '';
+            TABLE_CATALOG.forEach(tbl => {
+                const active = state.tables.includes(tbl.id);
+                const chip = document.createElement('button');
+                chip.type = 'button';
+                chip.className = `chip-btn rounded-xl px-3 py-1.5 text-xs font-bold ${active ? 'selected' : ''}`;
+                chip.textContent = (active ? '✓ ' : '+ ') + tbl.icon + ' ' + tbl.label;
+                chip.onclick = () => {
+                    if (active) state.tables = state.tables.filter(t => t !== tbl.id);
+                    else state.tables.push(tbl.id);
+                    renderAllControls();
+                    updateOutputs();
+                };
+                tblContainer.appendChild(chip);
+            });
+
+            // Dynamic Per-Table RLS Questions Renderer
+            renderDynamicRlsArchitect();
+
+            // --- STEP 4 ---
+            renderSingleGrid('platformGrid', PLATFORMS, state.platform, (id) => {
+                state.platform = id;
+                renderAllControls();
+                updateOutputs();
+            });
+            document.getElementById('customPlatformWrap').classList.toggle('hidden', state.platform !== 'custom');
+        }
+
+        // =====================================================================
+        // 7. DYNAMIC PER-TABLE RLS ARCHITECT UI
+        // =====================================================================
+        function getParsedCustomTables() {
+            if (!state.customTables.trim()) return [];
+            return state.customTables
+                .split(/[،,]/)
+                .map(s => s.trim())
+                .filter(Boolean);
+        }
+
+        function doesProjectNeedAdminEmail() {
+            if (state.admin === 'yes') return true;
+            // Check selected tables' chosen RLS options
+            for (const tblId of state.tables) {
+                const tbl = TABLE_CATALOG.find(t => t.id === tblId);
+                if (!tbl) continue;
+                const rules = state.rlsRules[tblId] || {};
+                for (const q of tbl.questions) {
+                    const chosenId = rules[q.key] || q.defaultVal;
+                    const opt = q.options.find(o => o.id === chosenId);
+                    if (opt && opt.usesAdmin) return true;
+                }
+            }
+            if (state.storage === 'yes') {
+                const stRules = state.rlsRules.__storage__ || {};
+                if ((stRules.write || 'admin_only') === 'admin_only') return true;
+            }
+            if (getParsedCustomTables().length > 0) {
+                const cr = state.rlsRules.__custom__ || {};
+                if ((cr.read || 'admin_only') === 'admin_only' || (cr.write || 'admin_only') === 'admin_only') return true;
+            }
+            return false;
+        }
+
+        function renderDynamicRlsArchitect() {
+            const container = document.getElementById('dynamicRlsCardsContainer');
+            const badge = document.getElementById('rlsTableCountBadge');
+            const adminWrap = document.getElementById('adminEmailWrap');
+            if (!container) return;
+
+            const customTablesList = getParsedCustomTables();
+            const totalItems = state.tables.length + customTablesList.length + (state.storage === 'yes' ? 1 : 0);
+            badge.textContent = `${state.tables.length + customTablesList.length} جداول${state.storage === 'yes' ? ' + Storage' : ''}`;
+
+            // Show Admin Email input ONLY if needed
+            adminWrap.classList.toggle('hidden', !doesProjectNeedAdminEmail());
+
+            container.innerHTML = '';
+
+            if (totalItems === 0) {
+                container.innerHTML = `
+                    <div class="rounded-xl bg-white border border-dashed border-slate-300 p-4 text-center text-xs text-slate-500">
+                        اختار جدول واحد على الأقل من الخطوة 6 فوق عشان تظهرلك أسئلة الصلاحيات والـ RLS الخاصة بيه هنا.
+                    </div>
+                `;
+                return;
+            }
+
+            // 1) Render tailored card for EACH selected preset table
+            state.tables.forEach(tblId => {
+                const tbl = TABLE_CATALOG.find(t => t.id === tblId);
+                if (!tbl) return;
+                if (!state.rlsRules[tblId]) state.rlsRules[tblId] = {};
+
+                const card = document.createElement('div');
+                card.className = 'rounded-2xl bg-white border border-slate-200 p-4 space-y-3 shadow-sm';
+
+                let html = `
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-base">${tbl.icon}</span>
+                            <span class="text-xs sm:text-sm font-black text-brandBlue-900">صلاحيات جدول: ${tbl.label}</span>
+                        </div>
+                        <span class="rounded-md bg-brandBlue-50 text-brandBlue-700 px-2 py-0.5 text-[10px] font-mono font-bold">RLS ON</span>
+                    </div>
+                `;
+                card.innerHTML = html;
+
+                tbl.questions.forEach(q => {
+                    const currentVal = state.rlsRules[tblId][q.key] || q.defaultVal;
+                    const qWrap = document.createElement('div');
+                    qWrap.className = 'space-y-1.5';
+
+                    const qTitle = document.createElement('div');
+                    qTitle.className = 'text-xs font-bold text-slate-700';
+                    qTitle.textContent = q.title;
+                    qWrap.appendChild(qTitle);
+
+                    const optsGrid = document.createElement('div');
+                    optsGrid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-1.5';
+
+                    q.options.forEach(opt => {
+                        const isSel = opt.id === currentVal;
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = `rounded-xl border px-3 py-2 text-right text-[11px] sm:text-xs font-bold transition-all ${
+                            isSel
+                                ? 'border-brandBlue-500 bg-brandBlue-50 text-brandBlue-900 shadow-sm'
+                                : 'border-slate-200 bg-slate-50/70 text-slate-600 hover:border-brandBlue-200 hover:bg-white'
+                        }`;
+                        btn.textContent = opt.label;
+                        btn.onclick = () => {
+                            state.rlsRules[tblId][q.key] = opt.id;
+                            renderDynamicRlsArchitect();
+                            updateOutputs();
+                        };
+                        optsGrid.appendChild(btn);
+                    });
+
+                    qWrap.appendChild(optsGrid);
+                    card.appendChild(qWrap);
+                });
+
+                container.appendChild(card);
+            });
+
+            // 2) Render card for Custom Tables (if user typed any)
+            if (customTablesList.length > 0) {
+                const cr = state.rlsRules.__custom__ || { read: 'admin_only', write: 'admin_only' };
+                const card = document.createElement('div');
+                card.className = 'rounded-2xl bg-white border border-brandOrange-500/40 p-4 space-y-3 shadow-sm';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-base">✏️</span>
+                            <span class="text-xs sm:text-sm font-black text-brandBlue-900">صلاحيات جداولك المخصصة (${customTablesList.join('، ')})</span>
+                        </div>
+                        <span class="rounded-md bg-brandOrange-50 text-brandOrange-600 px-2 py-0.5 text-[10px] font-bold">مخصص</span>
+                    </div>
+                `;
+
+                const customQs = [
+                    {
+                        key: 'read',
+                        title: 'مين يقدر يشوف بيانات الجداول المخصصة دي؟',
+                        options: [
+                            { id: 'public', label: '🌍 أي زائر للموقع' },
+                            { id: 'owner_admin', label: '👤 صاحب السجل + الأدمن' },
+                            { id: 'admin_only', label: '🔒 الأدمن فقط' }
+                        ]
+                    },
+                    {
+                        key: 'write',
+                        title: 'مين يقدر يضيف أو يعدّل فيها؟',
+                        options: [
+                            { id: 'admin_only', label: '🔒 الأدمن فقط' },
+                            { id: 'auth_only', label: '🔑 المسجلين دخول' },
+                            { id: 'public', label: '🌍 أي زائر (إضافة فقط)' }
+                        ]
+                    }
+                ];
+
+                customQs.forEach(q => {
+                    const qWrap = document.createElement('div');
+                    qWrap.className = 'space-y-1.5';
+                    qWrap.innerHTML = `<div class="text-xs font-bold text-slate-700">${q.title}</div>`;
+                    const optsGrid = document.createElement('div');
+                    optsGrid.className = 'grid grid-cols-1 sm:grid-cols-3 gap-1.5';
+
+                    q.options.forEach(opt => {
+                        const isSel = (cr[q.key] || 'admin_only') === opt.id;
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = `rounded-xl border px-3 py-2 text-right text-[11px] font-bold transition-all ${
+                            isSel
+                                ? 'border-brandOrange-500 bg-brandOrange-50 text-brandBlue-900 shadow-sm'
+                                : 'border-slate-200 bg-slate-50/70 text-slate-600 hover:bg-white'
+                        }`;
+                        btn.textContent = opt.label;
+                        btn.onclick = () => {
+                            state.rlsRules.__custom__[q.key] = opt.id;
+                            renderDynamicRlsArchitect();
+                            updateOutputs();
+                        };
+                        optsGrid.appendChild(btn);
+                    });
+
+                    qWrap.appendChild(optsGrid);
+                    card.appendChild(qWrap);
+                });
+
+                container.appendChild(card);
+            }
+
+            // 3) Render Storage Bucket ("uploads") RLS Card ONLY if Storage is enabled
+            if (state.storage === 'yes') {
+                const stRules = state.rlsRules.__storage__ || { read: 'public', write: 'admin_only' };
+                const card = document.createElement('div');
+                card.className = 'rounded-2xl bg-white border border-slate-200 p-4 space-y-3 shadow-sm';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-base">🖼️</span>
+                            <span class="text-xs sm:text-sm font-black text-brandBlue-900">صلاحيات مساحة التخزين (<span class="font-mono text-brandOrange-600">uploads</span>)</span>
+                        </div>
+                        <span class="rounded-md bg-emerald-50 text-emerald-700 px-2 py-0.5 text-[10px] font-mono font-bold">Storage RLS</span>
+                    </div>
+                `;
+
+                STORAGE_RLS_QUESTIONS.forEach(q => {
+                    const currentVal = stRules[q.key] || q.defaultVal;
+                    const qWrap = document.createElement('div');
+                    qWrap.className = 'space-y-1.5';
+                    qWrap.innerHTML = `<div class="text-xs font-bold text-slate-700">${q.title}</div>`;
+                    const optsGrid = document.createElement('div');
+                    optsGrid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-1.5';
+
+                    q.options.forEach(opt => {
+                        const isSel = opt.id === currentVal;
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = `rounded-xl border px-3 py-2 text-right text-[11px] sm:text-xs font-bold transition-all ${
+                            isSel
+                                ? 'border-brandBlue-500 bg-brandBlue-50 text-brandBlue-900 shadow-sm'
+                                : 'border-slate-200 bg-slate-50/70 text-slate-600 hover:bg-white'
+                        }`;
+                        btn.textContent = opt.label;
+                        btn.onclick = () => {
+                            state.rlsRules.__storage__[q.key] = opt.id;
+                            renderDynamicRlsArchitect();
+                            updateOutputs();
+                        };
+                        optsGrid.appendChild(btn);
+                    });
+
+                    qWrap.appendChild(optsGrid);
+                    card.appendChild(qWrap);
+                });
+
+                container.appendChild(card);
+            }
+        }
+
+        // =====================================================================
+        // 8. SQL & RLS POLICY GENERATOR ENGINE
+        // =====================================================================
+        function sanitizeSqlIdentifier(name) {
+            const clean = name.toLowerCase().replace(/[^a-z0-9_]/g, '_').replace(/^_+|_+$/g, '');
+            return clean || 'custom_items';
+        }
+
+        function generateFullSql() {
+            const adminEmail = (state.adminEmail || '').trim() || 'YOUR_ADMIN_EMAIL@example.com';
+            const needsAdmin = doesProjectNeedAdminEmail();
+            const lines = [];
+
+            lines.push(`-- ==========================================================`);
+            lines.push(`-- Supabase Schema & Row Level Security (RLS) Auto-Generated`);
+            lines.push(`-- Paste this entire script in Supabase > SQL Editor > Run`);
+            lines.push(`-- ==========================================================\n`);
+
+            // 1. Admin Helper Function (if needed)
+            if (needsAdmin) {
+                lines.push(`-- 1. Secure Admin Check Helper Function`);
+                lines.push(`create or replace function public.is_admin()`);
+                lines.push(`returns boolean language sql security definer as $$`);
+                lines.push(`  select coalesce((auth.jwt() ->> 'email') = '${adminEmail.replace(/'/g, "''")}', false);`);
+                lines.push(`$$;\n`);
+            }
+
+            // 2. Preset Tables + Tailored RLS Policies
+            state.tables.forEach(tblId => {
+                const tbl = TABLE_CATALOG.find(t => t.id === tblId);
+                if (!tbl) return;
+                const r = state.rlsRules[tblId] || {};
+
+                lines.push(`-- Table: public.${tblId}`);
+                lines.push(tbl.sql);
+                lines.push(`alter table public.${tblId} enable row level security;\n`);
+
+                if (tblId === 'profiles') {
+                    const readRule = r.read || 'owner_admin';
+                    const writeRule = r.write || 'owner_admin';
+
+                    if (readRule === 'public') {
+                        lines.push(`create policy "profiles_select_public" on public.profiles for select using (true);`);
+                    } else if (readRule === 'auth_all') {
+                        lines.push(`create policy "profiles_select_auth" on public.profiles for select to authenticated using (true);`);
+                    } else {
+                        lines.push(`create policy "profiles_select_owner_admin" on public.profiles for select to authenticated using (auth.uid() = id or public.is_admin());`);
+                    }
+
+                    if (writeRule === 'admin_only') {
+                        lines.push(`create policy "profiles_write_admin" on public.profiles for all to authenticated using (public.is_admin()) with check (public.is_admin());`);
+                    } else {
+                        lines.push(`create policy "profiles_insert_own" on public.profiles for insert to authenticated with check (auth.uid() = id or public.is_admin());`);
+                        lines.push(`create policy "profiles_update_own_admin" on public.profiles for update to authenticated using (auth.uid() = id or public.is_admin());`);
+                    }
+                }
+
+                if (tblId === 'products') {
+                    const readRule = r.read || 'public';
+                    const writeRule = r.write || 'admin_only';
+
+                    if (readRule === 'public') {
+                        lines.push(`create policy "products_select_public" on public.products for select using (true);`);
+                    } else {
+                        lines.push(`create policy "products_select_auth" on public.products for select to authenticated using (true);`);
+                    }
+
+                    if (writeRule === 'admin_only') {
+                        lines.push(`create policy "products_manage_admin" on public.products for all to authenticated using (public.is_admin()) with check (public.is_admin());`);
+                    } else {
+                        lines.push(`create policy "products_manage_auth" on public.products for all to authenticated using (true) with check (true);`);
+                    }
+                }
+
+                if (tblId === 'orders') {
+                    const insertRule = r.insert || 'public';
+                    const readRule = r.read || 'owner_admin';
+
+                    if (insertRule === 'public') {
+                        lines.push(`create policy "orders_insert_public" on public.orders for insert to anon, authenticated with check (true);`);
+                    } else {
+                        lines.push(`create policy "orders_insert_auth" on public.orders for insert to authenticated with check (auth.uid() = user_id);`);
+                    }
+
+                    if (readRule === 'admin_only') {
+                        lines.push(`create policy "orders_select_admin" on public.orders for select to authenticated using (public.is_admin());`);
+                    } else {
+                        lines.push(`create policy "orders_select_owner_admin" on public.orders for select to authenticated using (auth.uid() = user_id or public.is_admin());`);
+                    }
+                    lines.push(`create policy "orders_update_delete_admin" on public.orders for update to authenticated using (public.is_admin());`);
+                    lines.push(`create policy "orders_delete_admin" on public.orders for delete to authenticated using (public.is_admin());`);
+                }
+
+                if (tblId === 'appointments') {
+                    const insertRule = r.insert || 'public';
+                    const readRule = r.read || 'admin_only';
+
+                    if (insertRule === 'public') {
+                        lines.push(`create policy "appointments_insert_public" on public.appointments for insert to anon, authenticated with check (true);`);
+                    } else {
+                        lines.push(`create policy "appointments_insert_auth" on public.appointments for insert to authenticated with check (auth.uid() = user_id);`);
+                    }
+
+                    if (readRule === 'admin_only') {
+                        lines.push(`create policy "appointments_select_admin" on public.appointments for select to authenticated using (public.is_admin());`);
+                    } else {
+                        lines.push(`create policy "appointments_select_owner_admin" on public.appointments for select to authenticated using (auth.uid() = user_id or public.is_admin());`);
+                    }
+                    lines.push(`create policy "appointments_manage_admin" on public.appointments for update to authenticated using (public.is_admin());`);
+                    lines.push(`create policy "appointments_delete_admin" on public.appointments for delete to authenticated using (public.is_admin());`);
+                }
+
+                if (tblId === 'messages') {
+                    const insertRule = r.insert || 'public';
+                    const readRule = r.read || 'admin_only';
+
+                    if (insertRule === 'public') {
+                        lines.push(`create policy "messages_insert_public" on public.messages for insert to anon, authenticated with check (true);`);
+                    } else {
+                        lines.push(`create policy "messages_insert_auth" on public.messages for insert to authenticated with check (auth.uid() = user_id);`);
+                    }
+
+                    if (readRule === 'admin_only') {
+                        lines.push(`create policy "messages_select_admin" on public.messages for select to authenticated using (public.is_admin());`);
+                    } else {
+                        lines.push(`create policy "messages_select_owner_admin" on public.messages for select to authenticated using (auth.uid() = user_id or public.is_admin());`);
+                    }
+                    lines.push(`create policy "messages_manage_admin" on public.messages for update to authenticated using (public.is_admin());`);
+                    lines.push(`create policy "messages_delete_admin" on public.messages for delete to authenticated using (public.is_admin());`);
+                }
+
+                if (tblId === 'posts') {
+                    const readRule = r.read || 'public';
+                    const writeRule = r.write || 'admin_only';
+
+                    if (readRule === 'public') {
+                        lines.push(`create policy "posts_select_public" on public.posts for select using (published = true or public.is_admin());`);
+                    } else {
+                        lines.push(`create policy "posts_select_auth" on public.posts for select to authenticated using (published = true or public.is_admin());`);
+                    }
+
+                    if (writeRule === 'admin_only') {
+                        lines.push(`create policy "posts_manage_admin" on public.posts for all to authenticated using (public.is_admin()) with check (public.is_admin());`);
+                    } else {
+                        lines.push(`create policy "posts_insert_auth" on public.posts for insert to authenticated with check (auth.uid() = author_id);`);
+                        lines.push(`create policy "posts_update_owner_admin" on public.posts for update to authenticated using (auth.uid() = author_id or public.is_admin());`);
+                        lines.push(`create policy "posts_delete_owner_admin" on public.posts for delete to authenticated using (auth.uid() = author_id or public.is_admin());`);
+                    }
+                }
+
+                if (tblId === 'workspace_items') {
+                    const accessRule = r.access || 'owner_only';
+                    if (accessRule === 'owner_only') {
+                        lines.push(`create policy "workspace_items_owner_all" on public.workspace_items for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);`);
+                    } else {
+                        lines.push(`create policy "workspace_items_owner_admin_all" on public.workspace_items for all to authenticated using (auth.uid() = user_id or public.is_admin()) with check (auth.uid() = user_id or public.is_admin());`);
+                    }
+                }
+
+                lines.push('');
+            });
+
+            // 3. Custom Tables (if any)
+            const customList = getParsedCustomTables();
+            if (customList.length > 0) {
+                const cr = state.rlsRules.__custom__ || { read: 'admin_only', write: 'admin_only' };
+                customList.forEach((rawName, idx) => {
+                    const safeName = sanitizeSqlIdentifier(rawName) + (sanitizeSqlIdentifier(rawName) === 'custom_items' && idx > 0 ? `_${idx + 1}` : '');
+                    lines.push(`-- Custom Table: ${rawName}`);
+                    lines.push(`create table public.${safeName} (\n  id uuid default gen_random_uuid() primary key,\n  user_id uuid references auth.users on delete set null,\n  title text not null,\n  details jsonb default '{}'::jsonb,\n  created_at timestamptz default now()\n);`);
+                    lines.push(`alter table public.${safeName} enable row level security;`);
+
+                    if (cr.read === 'public') {
+                        lines.push(`create policy "${safeName}_select_public" on public.${safeName} for select using (true);`);
+                    } else if (cr.read === 'owner_admin') {
+                        lines.push(`create policy "${safeName}_select_owner_admin" on public.${safeName} for select to authenticated using (auth.uid() = user_id or public.is_admin());`);
+                    } else {
+                        lines.push(`create policy "${safeName}_select_admin" on public.${safeName} for select to authenticated using (public.is_admin());`);
+                    }
+
+                    if (cr.write === 'public') {
+                        lines.push(`create policy "${safeName}_insert_public" on public.${safeName} for insert to anon, authenticated with check (true);`);
+                        lines.push(`create policy "${safeName}_manage_admin" on public.${safeName} for update to authenticated using (public.is_admin());`);
+                    } else if (cr.write === 'auth_only') {
+                        lines.push(`create policy "${safeName}_write_auth" on public.${safeName} for all to authenticated using (auth.uid() = user_id or public.is_admin()) with check (auth.uid() = user_id or public.is_admin());`);
+                    } else {
+                        lines.push(`create policy "${safeName}_write_admin" on public.${safeName} for all to authenticated using (public.is_admin()) with check (public.is_admin());`);
+                    }
+                    lines.push('');
+                });
+            }
+
+            // 4. Storage Bucket ("uploads") + RLS Policies (ONLY if Storage is enabled)
+            if (state.storage === 'yes') {
+                const st = state.rlsRules.__storage__ || { read: 'public', write: 'admin_only' };
+                const isPublicBucket = (st.read || 'public') === 'public';
+
+                lines.push(`-- Storage Bucket ("uploads") & Secure RLS Policies`);
+                lines.push(`insert into storage.buckets (id, name, public)`);
+                lines.push(`values ('uploads', 'uploads', ${isPublicBucket}) on conflict (id) do update set public = ${isPublicBucket};`);
+
+                if (isPublicBucket) {
+                    lines.push(`create policy "uploads_select_public" on storage.objects for select using (bucket_id = 'uploads');`);
+                } else {
+                    lines.push(`create policy "uploads_select_auth" on storage.objects for select to authenticated using (bucket_id = 'uploads');`);
+                }
+
+                if ((st.write || 'admin_only') === 'admin_only') {
+                    lines.push(`create policy "uploads_insert_admin" on storage.objects for insert to authenticated with check (bucket_id = 'uploads' and public.is_admin());`);
+                    lines.push(`create policy "uploads_update_admin" on storage.objects for update to authenticated using (bucket_id = 'uploads' and public.is_admin());`);
+                    lines.push(`create policy "uploads_delete_admin" on storage.objects for delete to authenticated using (bucket_id = 'uploads' and public.is_admin());`);
+                } else {
+                    lines.push(`create policy "uploads_insert_auth" on storage.objects for insert to authenticated with check (bucket_id = 'uploads');`);
+                    lines.push(`create policy "uploads_delete_auth" on storage.objects for delete to authenticated using (bucket_id = 'uploads' and (auth.uid() = owner or public.is_admin()));`);
+                }
+            }
+
+            return lines.join('\n').trim();
+        }
+
+        // =====================================================================
+        // 9. PROMPT BUILDER (ENGLISH & ARABIC)
+        // =====================================================================
+        function getResolvedValue(list, id, customText, field = 'en') {
+            if (id === 'custom') return customText.trim() || (field === 'en' ? 'Custom specification' : 'مخصص');
+            const found = list.find(i => i.id === id);
+            return found ? (found[field] || found.label) : id;
+        }
+
+        function buildRlsSummaryLines(isEn) {
+            const summary = [];
+            const adminEmail = (state.adminEmail || '').trim() || 'YOUR_ADMIN_EMAIL@example.com';
+
+            if (doesProjectNeedAdminEmail()) {
+                summary.push(isEn
+                    ? `- Admin Identification: Strict admin access restricted ONLY to email "${adminEmail}" (using SQL helper public.is_admin()). Protect all Admin UI routes accordingly.`
+                    : `- تحديد الأدمن: صلاحيات الأدمن مقفولة حصرياً على الإيميل "${adminEmail}" (عن طريق دالة public.is_admin()). احمِ صفحات لوحة التحكم بناءً على ذلك.`
+                );
+            }
+
+            state.tables.forEach(tblId => {
+                const tbl = TABLE_CATALOG.find(t => t.id === tblId);
+                if (!tbl) return;
+                const r = state.rlsRules[tblId] || {};
+                const parts = tbl.questions.map(q => {
+                    const chosenId = r[q.key] || q.defaultVal;
+                    const opt = q.options.find(o => o.id === chosenId);
+                    return opt ? (isEn ? opt.en : opt.label.replace(/^[^\s]+\s/, '')) : '';
+                }).filter(Boolean);
+                summary.push(isEn
+                    ? `- Table "${tblId}": ${parts.join('; ')}.`
+                    : `- جدول (${tblId}): ${parts.join(' | ')}.`
+                );
+            });
+
+            const customList = getParsedCustomTables();
+            if (customList.length > 0) {
+                const cr = state.rlsRules.__custom__ || { read: 'admin_only', write: 'admin_only' };
+                summary.push(isEn
+                    ? `- Custom tables (${customList.join(', ')}): Read = ${cr.read}, Write = ${cr.write}.`
+                    : `- الجداول المخصصة (${customList.join('، ')}): القراءة = ${cr.read}، التعديل = ${cr.write}.`
+                );
+            }
+
+            if (state.storage === 'yes') {
+                const st = state.rlsRules.__storage__ || { read: 'public', write: 'admin_only' };
+                const readOpt = STORAGE_RLS_QUESTIONS[0].options.find(o => o.id === (st.read || 'public'));
+                const writeOpt = STORAGE_RLS_QUESTIONS[1].options.find(o => o.id === (st.write || 'admin_only'));
+                summary.push(isEn
+                    ? `- Storage Bucket ("uploads"): ${readOpt ? readOpt.en : ''}; ${writeOpt ? writeOpt.en : ''}.`
+                    : `- مساحة التخزين ("uploads"): ${readOpt ? readOpt.label : ''} | ${writeOpt ? writeOpt.label : ''}.`
+                );
+            }
+
+            if (state.customPermissions.trim()) {
+                summary.push(isEn
+                    ? `- Additional Custom Security Rules: ${state.customPermissions.trim()}`
+                    : `- شروط أمان إضافية: ${state.customPermissions.trim()}`
+                );
+            }
+
+            return summary;
+        }
+
+        function generatePrompt() {
+            const isEn = state.promptLang === 'en';
+            const pType = getResolvedValue(PROJECT_TYPES, state.projectType, state.customProjectType, isEn ? 'en' : 'label');
+            const sLang = getResolvedValue(SITE_LANGS, state.siteLang, state.customSiteLang, isEn ? 'en' : 'label');
+            const tMode = getResolvedValue(THEME_MODES, state.themeMode, state.customThemeMode, isEn ? 'en' : 'label');
+            const pal = getResolvedValue(PALETTES, state.palette, state.customPalette, isEn ? 'en' : 'label');
+            const fontList = state.siteLang === 'en' ? FONTS_EN : FONTS_AR;
+            const fnt = getResolvedValue(fontList, state.font, state.customFont, isEn ? 'en' : 'label');
+            const anim = getResolvedValue(ANIMATION_STYLES, state.animation, state.customAnimation, isEn ? 'en' : 'label');
+            const plat = getResolvedValue(PLATFORMS, state.platform, state.customPlatform, 'tech');
+
+            const allSections = [...state.sections];
+            if (state.customSections.trim()) {
+                state.customSections.split(/[،,]/).map(s => s.trim()).filter(Boolean).forEach(s => allSections.push(s));
+            }
+
+            if (isEn) {
+                let p = `Act as a Senior Full-Stack Architect & UI/UX Designer. Build a production-ready, fully responsive ${pType}`;
+                if (state.projectName.trim()) p += ` named "${state.projectName.trim()}"`;
+                p += `.\n`;
+                if (state.projectSummary.trim()) p += `Project Goal: ${state.projectSummary.trim()}\n`;
+
+                p += `\n## 1. Tech Stack & Target Platform\n- Stack: ${plat}\n- Language & Direction: ${sLang}\n`;
+
+                p += `\n## 2. Visual Design, Typography & Motion\n`;
+                p += `- Theme Mode: ${tMode}\n`;
+                p += `- Color Palette: ${pal}\n`;
+                p += `- Typography: ${fnt}\n`;
+                p += `- Animation Style: ${anim}\n`;
+
+                if (state.animation === 'scroll_cinematic') {
+                    p += `  * IMPORTANT (Scroll Animation): Implement a smooth, Apple-style Scroll-Driven Frame Animation using an HTML5 <canvas> with devicePixelRatio support and Lerp smoothing. I will attach/provide the extracted WebP frames folder separately—structure the loader cleanly with progressive preloading so the page opens instantaneously.\n`;
+                }
+
+                p += `\n## 3. Required Pages & Sections\n`;
+                p += allSections.length > 0 ? allSections.map(s => `- ${s}`).join('\n') + '\n' : `- Modern, conversion-focused layout tailored to the project.\n`;
+
+                p += `\n## 4. Database, Backend & Security (RLS)\n`;
+                if (state.needDb === 'no') {
+                    const contact = getResolvedValue(STATIC_CONTACTS, state.staticContact, state.customStaticContact, 'en');
+                    p += `- Architecture: Fast Static Website (No database required).\n`;
+                    p += `- Contact Handling: ${contact}\n`;
+                } else {
+                    const dbProv = getResolvedValue(DB_PROVIDERS, state.dbProvider, state.customDbProvider, 'en');
+                    const authOpt = getResolvedValue(AUTH_OPTIONS, state.auth, state.customAuth, 'en');
+                    const storOpt = getResolvedValue(STORAGE_OPTIONS, state.storage, '', 'en');
+                    const admOpt = getResolvedValue(ADMIN_OPTIONS, state.admin, '', 'en');
+
+                    p += `- Database Provider: ${dbProv}\n`;
+                    p += `- Authentication: ${authOpt}\n`;
+                    p += `- File Storage: ${storOpt}\n`;
+                    p += `- Admin Panel: ${admOpt}\n`;
+
+                    const rlsLines = buildRlsSummaryLines(true);
+                    if (rlsLines.length > 0) {
+                        p += `\n### Exact Tables & Row Level Security (RLS) Rules:\n`;
+                        p += rlsLines.join('\n') + '\n';
+                        p += `- Frontend Integration: Always respect these RLS policies in queries (attach user_id from active session on inserts when logged in, gracefully handle unauthorized states, and never expose admin actions to non-admin users).\n`;
+                    }
+                }
+
+                if (state.extraNotes.trim()) {
+                    p += `\n## 5. Additional Requirements\n${state.extraNotes.trim()}\n`;
+                }
+
+                p += `\n## 6. Quality Standards\n- Fully responsive on mobile, tablet, and desktop (no horizontal overflow).\n- Clean, modular, error-handled code with polished empty/loading states.\n`;
+                return p.trim();
+            } else {
+                // ARABIC PROMPT
+                let p = `تصرّف كمطور Full-Stack ومصمم UI/UX محترف. قم ببناء ${pType}`;
+                if (state.projectName.trim()) p += ` باسم "${state.projectName.trim()}"`;
+                p += ` بجودة إنتاجية عالية وتصميم متجاوب بالكامل.\n`;
+                if (state.projectSummary.trim()) p += `فكرة المشروع: ${state.projectSummary.trim()}\n`;
+
+                p += `\n## 1. التقنية واللغة\n- التقنية المطلوبة: ${plat}\n- لغة الموقع واتجاهه: ${sLang}\n`;
+
+                p += `\n## 2. الهوية البصرية والخطوط والحركة\n`;
+                p += `- وضع الألوان: ${tMode}\n`;
+                p += `- باليتة الألوان: ${pal}\n`;
+                p += `- الخط المستخدم: ${fnt}\n`;
+                p += `- مستوى الأنيميشن: ${anim}\n`;
+
+                if (state.animation === 'scroll_cinematic') {
+                    p += `  * ملحوظة هامة للسكرول أنيميشن: صمّم الموقع بحيث يعتمد على Scroll Animation سينمائي باستخدام HTML5 Canvas مع دعم devicePixelRatio ونعومة حركة (Lerp). سأقوم بإرفاق فولدر فريمات الـ WebP مع البرومبت، فاجعل الكود جاهزاً لاستقبال الفريمات بتحميل تدريجي سريع.\n`;
+                }
+
+                p += `\n## 3. الأقسام المطلوبة\n`;
+                p += allSections.length > 0 ? allSections.map(s => `- ${s}`).join('\n') + '\n' : `- أقسام متكاملة مناسبة لفكرة المشروع.\n`;
+
+                p += `\n## 4. قاعدة البيانات والأمان (RLS)\n`;
+                if (state.needDb === 'no') {
+                    const contact = getResolvedValue(STATIC_CONTACTS, state.staticContact, state.customStaticContact, 'label');
+                    p += `- البنية: موقع ثابت سريع (Static) بدون داتابيز.\n`;
+                    p += `- التواصل: ${contact}\n`;
+                } else {
+                    const dbProv = getResolvedValue(DB_PROVIDERS, state.dbProvider, state.customDbProvider, 'label');
+                    const authOpt = getResolvedValue(AUTH_OPTIONS, state.auth, state.customAuth, 'label');
+                    const storOpt = getResolvedValue(STORAGE_OPTIONS, state.storage, '', 'label');
+                    const admOpt = getResolvedValue(ADMIN_OPTIONS, state.admin, '', 'label');
+
+                    p += `- نوع الداتابيز: ${dbProv}\n`;
+                    p += `- تسجيل الدخول: ${authOpt}\n`;
+                    p += `- رفع الملفات: ${storOpt}\n`;
+                    p += `- لوحة التحكم: ${admOpt}\n`;
+
+                    const rlsLines = buildRlsSummaryLines(false);
+                    if (rlsLines.length > 0) {
+                        p += `\n### الجداول وقواعد الصلاحيات (RLS) المطلوبة بدقة:\n`;
+                        p += rlsLines.join('\n') + '\n';
+                        p += `- التزام الواجهة بالأمان: اربط كل الاستعلامات بصلاحيات الـ RLS دي بدقة (مرّر user_id للمستخدم المسجّل عند الإضافة، واحمِ صفحات الأدمن، وتعامل مع أخطاء الصلاحيات برسائل واضحة).\n`;
+                    }
+                }
+
+                if (state.extraNotes.trim()) {
+                    p += `\n## 5. ملاحظات وشروط إضافية\n${state.extraNotes.trim()}\n`;
+                }
+
+                p += `\n## 6. معايير الجودة\n- تصميم متجاوب 100% على الموبايل والكمبيوتر بدون سكرول أفقي.\n- كود نظيف مع حالات تحميل (Loading) ومعالجة أخطاء احترافية.\n`;
+                return p.trim();
+            }
+        }
+
+        // =====================================================================
+        // 10. SUPABASE STEP-BY-STEP GUIDE RENDERER
+        // =====================================================================
+        function renderSupabaseGuide() {
+            const pane = document.getElementById('supabaseOutputPane');
+            const badge = document.getElementById('supabaseActiveBadge');
+
+            const isSupabaseActive = state.needDb === 'yes' && state.dbProvider === 'supabase';
+            badge.classList.toggle('hidden', !isSupabaseActive);
+
+            if (state.needDb === 'no') {
+                pane.innerHTML = `
+                    <div class="rounded-2xl bg-slate-50 border border-slate-200 p-6 text-center space-y-2">
+                        <div class="text-3xl">⚡</div>
+                        <h3 class="text-sm font-black text-brandBlue-900">مشروعك موقع ثابت (بدون داتابيز)</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed">مش محتاج تعمل أي إعدادات في Supabase. انسخ البرومبت من التاب الأول وابدأ فوراً!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            if (state.dbProvider !== 'supabase') {
+                pane.innerHTML = `
+                    <div class="rounded-2xl bg-brandBlue-50 border border-brandBlue-100 p-5 space-y-2">
+                        <h3 class="text-sm font-black text-brandBlue-900">الدليل التفصيلي مخصص لـ Supabase</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">أنت اخترت داتابيز مختلفة (${getResolvedValue(DB_PROVIDERS, state.dbProvider, state.customDbProvider, 'label')}). تم تضمين اختيارك وصلاحياتك في البرومبت الرئيسي بنجاح.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const sqlCode = generateFullSql();
+            const needsAdmin = doesProjectNeedAdminEmail();
+            const missingEmail = needsAdmin && !state.adminEmail.trim();
+
+            let html = '';
+
+            // Warning if Admin Email is missing
+            if (missingEmail) {
+                html += `
+                    <div class="rounded-2xl bg-amber-50 border border-amber-300 p-3.5 text-xs text-amber-900 font-bold leading-relaxed flex items-start gap-2">
+                        <span>⚠️</span>
+                        <span>لسه مكتبتش <strong>إيميل الأدمن</strong> في المرحلة 3؛ حطينا مكان مؤقت <code class="font-mono bg-amber-100 px-1 rounded">YOUR_ADMIN_EMAIL@example.com</code> في كود الـ SQL. اكتب إيميلك الحقيقي عشان الكود يشتغل معاك فوراً.</span>
+                    </div>
+                `;
+            }
+
+            // Checklist of what to fetch from Supabase
+            html += `
+                <div class="rounded-2xl bg-brandBlue-50/70 border border-brandBlue-100 p-4 space-y-2.5">
+                    <h3 class="text-sm font-black text-brandBlue-900">📋 هتجيب إيه من Supabase؟ (خطوة بخطوة)</h3>
+                    <ol class="list-decimal list-inside space-y-2 text-xs text-slate-700 leading-relaxed">
+                        <li>افتح <strong>Project Settings ⬅️ API</strong> وهات المفتاحين دول حطهم في مشروعك:
+                            <div class="mt-1 flex flex-wrap gap-1.5 font-mono text-[11px]">
+                                <span class="rounded-lg bg-white border border-brandBlue-200 px-2 py-0.5 text-brandBlue-700">Project URL</span>
+                                <span class="rounded-lg bg-white border border-brandBlue-200 px-2 py-0.5 text-brandBlue-700">anon / public key</span>
+                            </div>
+                        </li>
+                        ${state.auth !== 'none' ? `<li>ادخل على <strong>Authentication ⬅️ Providers</strong> وفعّل طريقة الدخول اللي اخترتها (${getResolvedValue(AUTH_OPTIONS, state.auth, state.customAuth, 'label')}).</li>` : ''}
+                        <li>افتح <strong>SQL Editor ⬅️ New query</strong> وانسخ كود الـ SQL اللي تحت ده واضغط <strong>Run</strong> — هيعملك الجداول والـ RLS ${state.storage === 'yes' ? 'وباكِت <strong>uploads</strong> وصلاحياته ' : ''}أوتوماتيك مرة واحدة!</li>
+                        ${needsAdmin ? `<li>سجّل حساب جديد في موقعك بنفس إيميل الأدمن (<strong>${state.adminEmail.trim() || 'YOUR_ADMIN_EMAIL@example.com'}</strong>) عشان Supabase يفتحلك صلاحيات الأدمن فوراً.</li>` : ''}
+                    </ol>
+                </div>
+            `;
+
+            // Generated SQL Box
+            html += `
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-brandBlue-900">💻 كود SQL + RLS الجاهز (مخصص لمشروعك):</span>
+                        <button id="copySqlBtn" type="button" class="rounded-xl bg-brandBlue-600 hover:bg-brandBlue-700 px-3 py-1.5 text-xs font-bold text-white transition-colors">
+                            نسخ كود SQL
+                        </button>
+                    </div>
+                    <textarea id="generatedSqlBox" readonly rows="13" dir="ltr" class="w-full rounded-2xl bg-slate-900 text-emerald-300 p-3.5 text-[11px] sm:text-xs font-mono leading-relaxed focus:outline-none resize-none border border-slate-800"></textarea>
+                </div>
+            `;
+
+            pane.innerHTML = html;
+
+            const sqlBox = document.getElementById('generatedSqlBox');
+            if (sqlBox) sqlBox.value = sqlCode;
+
+            const copySqlBtn = document.getElementById('copySqlBtn');
+            if (copySqlBtn) {
+                copySqlBtn.onclick = () => copyTextToClipboard(sqlCode, 'تم نسخ كود SQL & RLS بنجاح! 🗄️');
+            }
+        }
+
+        // =====================================================================
+        // 11. UPDATE ALL OUTPUTS
+        // =====================================================================
+        function updateOutputs() {
+            const promptText = generatePrompt();
+            const box = document.getElementById('generatedPromptBox');
+            box.value = promptText;
+            box.dir = state.promptLang === 'en' ? 'ltr' : 'rtl';
+
+            const words = promptText.split(/\s+/).filter(Boolean).length;
+            document.getElementById('promptStats').textContent = `${words} كلمة`;
+
+            renderSupabaseGuide();
+        }
+
+        // =====================================================================
+        // 12. CLIPBOARD HELPER (iFrame-Safe execCommand)
+        // =====================================================================
+        function copyTextToClipboard(text, successMsg) {
+            try {
+                const temp = document.createElement('textarea');
+                temp.value = text;
+                temp.style.position = 'fixed';
+                temp.style.opacity = '0';
+                document.body.appendChild(temp);
+                temp.focus();
+                temp.select();
+                document.execCommand('copy');
+                document.body.removeChild(temp);
+                showToast(successMsg);
+            } catch (e) {
+                showToast('انسخ النص يدوياً بالضغط عليه و Ctrl+C');
+            }
+        }
+
+        // =====================================================================
+        // 13. EVENT LISTENERS BINDING
+        // =====================================================================
+        function bindInput(id, stateKey, rerenderRls = false) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.addEventListener('input', (e) => {
+                state[stateKey] = e.target.value;
+                if (rerenderRls) renderDynamicRlsArchitect();
+                updateOutputs();
+            });
+        }
+
+        bindInput('projectName', 'projectName');
+        bindInput('projectSummary', 'projectSummary');
+        bindInput('customProjectType', 'customProjectType');
+        bindInput('customSiteLang', 'customSiteLang');
+        bindInput('customThemeMode', 'customThemeMode');
+        bindInput('customPalette', 'customPalette');
+        bindInput('customFont', 'customFont');
+        bindInput('customAnimation', 'customAnimation');
+        bindInput('customSectionsInput', 'customSections');
+        bindInput('customStaticContact', 'customStaticContact');
+        bindInput('customDbProvider', 'customDbProvider');
+        bindInput('customAuth', 'customAuth');
+        bindInput('customTablesInput', 'customTables', true);
+        bindInput('adminEmailInput', 'adminEmail');
+        bindInput('customPermissionsInput', 'customPermissions');
+        bindInput('customPlatform', 'customPlatform');
+        bindInput('extraNotes', 'extraNotes');
+
+        // Need DB buttons
+        document.querySelectorAll('.need-db-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.needDb = btn.dataset.needDb;
+                renderAllControls();
+                updateOutputs();
+            });
+        });
+
+        // Output Tabs Switch
+        const outTabPrompt = document.getElementById('outTabPrompt');
+        const outTabSupabase = document.getElementById('outTabSupabase');
+        const promptPane = document.getElementById('promptOutputPane');
+        const supabasePane = document.getElementById('supabaseOutputPane');
+
+        outTabPrompt.addEventListener('click', () => {
+            state.outputTab = 'prompt';
+            promptPane.classList.remove('hidden');
+            supabasePane.classList.add('hidden');
+            outTabPrompt.className = 'flex-1 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-extrabold transition-all bg-brandBlue-600 text-white shadow-sm';
+            outTabSupabase.className = 'flex-1 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-extrabold transition-all text-slate-600 hover:bg-slate-200/70 flex items-center justify-center gap-1.5';
+        });
+
+        outTabSupabase.addEventListener('click', () => {
+            state.outputTab = 'supabase';
+            supabasePane.classList.remove('hidden');
+            promptPane.classList.add('hidden');
+            outTabSupabase.className = 'flex-1 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-extrabold transition-all bg-brandBlue-600 text-white shadow-sm flex items-center justify-center gap-1.5';
+            outTabPrompt.className = 'flex-1 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-extrabold transition-all text-slate-600 hover:bg-slate-200/70';
+        });
+
+        // Prompt Language Switch
+        const langEnBtn = document.getElementById('langEnBtn');
+        const langArBtn = document.getElementById('langArBtn');
+
+        langEnBtn.addEventListener('click', () => {
+            state.promptLang = 'en';
+            langEnBtn.className = 'rounded-lg px-3 py-1 text-xs font-bold bg-white text-brandBlue-700 shadow-sm transition-all';
+            langArBtn.className = 'rounded-lg px-3 py-1 text-xs font-bold text-slate-500 hover:text-slate-800 transition-all';
+            updateOutputs();
+        });
+
+        langArBtn.addEventListener('click', () => {
+            state.promptLang = 'ar';
+            langArBtn.className = 'rounded-lg px-3 py-1 text-xs font-bold bg-white text-brandBlue-700 shadow-sm transition-all';
+            langEnBtn.className = 'rounded-lg px-3 py-1 text-xs font-bold text-slate-500 hover:text-slate-800 transition-all';
+            updateOutputs();
+        });
+
+        // Copy Prompt Button
+        document.getElementById('copyPromptBtn').addEventListener('click', () => {
+            copyTextToClipboard(document.getElementById('generatedPromptBox').value, 'تم نسخ البرومبت بالكامل بنجاح! ✨');
+        });
+
+        // Reset Button (Uses inline toast confirmation, no confirm())
+        document.getElementById('resetBtn').addEventListener('click', () => {
+            showToast('عايز ترجع كل الاختيارات للوضع الافتراضي؟', [
+                {
+                    label: 'أيوه، صفّر',
+                    primary: true,
+                    onClick: () => {
+                        state = getDefaultState();
+                        ['projectName','projectSummary','customProjectType','customSiteLang','customThemeMode','customPalette','customFont','customAnimation','customSectionsInput','customStaticContact','customDbProvider','customAuth','customTablesInput','adminEmailInput','customPermissionsInput','customPlatform','extraNotes'].forEach(id => {
+                            const el = document.getElementById(id);
+                            if (el) el.value = '';
+                        });
+                        renderAllControls();
+                        updateOutputs();
+                        goToStep(1);
+                        showToast('تم إعادة ضبط الأداة بنجاح.');
+                    }
+                },
+                { label: 'إلغاء', primary: false }
+            ]);
+        });
+
+        // =====================================================================
+        // 14. INITIALIZE APP
+        // =====================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            renderAllControls();
+            updateOutputs();
+            goToStep(1);
+        });
+    </script>
+</body>
+</html>
