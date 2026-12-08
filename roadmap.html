@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>خارطة الطريق الشاملة لبناء ونشر المواقع (من Gemini إلى Vercel)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #09090b;
+      color: #f4f4f5;
+    }
+    .flow-line {
+      position: relative;
+    }
+    .flow-line::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      right: 50%;
+      transform: translateX(50%);
+      width: 3px;
+      height: 32px;
+      background: linear-gradient(to bottom, #ef4444, #facc15);
+    }
+    .code-box {
+      direction: ltr;
+      text-align: left;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-zinc-950 text-zinc-100 antialiased selection:bg-red-600 selection:text-white">
+
+  <!-- الهيدر -->
+  <header class="sticky top-0 z-50 bg-zinc-950/90 backdrop-blur-xl border-b border-zinc-800">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-red-600 to-yellow-400 flex items-center justify-center text-zinc-950 font-black text-xl shadow-lg shadow-red-600/20">
+          🗺️
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-black text-white">خارطة الطريق الهندسية الكاملة (Full-Stack Roadmap)</h1>
+          <p class="text-xs text-zinc-400 font-semibold">ملخص شامل من كتابة الكود على Gemini وحتى النشر على Vercel وحل جميع المشاكل</p>
+        </div>
+      </div>
+
+      <!-- أزرار التنقل السريع -->
+      <nav class="flex flex-wrap gap-2 text-xs font-extrabold">
+        <a href="#stage1" class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-red-600 border border-zinc-800 transition-colors">1. التأسيس المحلي</a>
+        <a href="#files" class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-red-600 border border-zinc-800 transition-colors">2. خريطة الملفات</a>
+        <a href="#database" class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-red-600 border border-zinc-800 transition-colors">3. قاعدة البيانات</a>
+        <a href="#deploy" class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-red-600 border border-zinc-800 transition-colors">4. النشر والروابط</a>
+        <a href="#troubleshoot" class="px-3 py-1.5 rounded-xl bg-yellow-400 text-zinc-950 hover:bg-yellow-300 transition-colors">5. شجرة حل المشاكل</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-10 space-y-16">
+
+    <!-- =========================================================
+         القسم الأول: المخطط الانسيابي للمراحل (Flowchart Boxes & Lines)
+         ========================================================= -->
+    <section id="stage1" class="space-y-6">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-red-600/20 text-red-400 border border-red-500/30">المسار الانسيابي خطوة بخطوة</span>
+        <h2 class="text-2xl sm:text-3xl font-black mt-3 text-yellow-400">من فكرة على Gemini إلى موقع حقيقي لايف</h2>
+      </div>
+
+      <div class="flex flex-col items-center">
+
+        <!-- المربع 1 -->
+        <div class="w-full max-w-3xl rounded-3xl p-6 bg-zinc-900 border-2 border-red-600/60 shadow-xl flow-line mb-8">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 rounded-full text-xs font-black bg-red-600 text-white">المرحلة 01 • التجهيز المحلي (Local Setup)</span>
+            <span class="text-xs text-zinc-400 font-bold">على جهازك الشخصي</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-white mb-2">إنشاء مشروع React + Vite جديد وتجربة UI/UX</h3>
+          <p class="text-sm text-zinc-300 mb-4 leading-relaxed">
+            بعد ما تاخد الكود من Gemini، بتعمل فولدر مشروع نظيف على جهازك عشان تشوف التصميم وتجرب الأنيميشن (UI/UX) قبل ما ترفعه لأي حد:
+          </p>
+          <div class="code-box bg-zinc-950 p-4 rounded-2xl border border-zinc-800 text-xs text-emerald-400 space-y-1.5 overflow-x-auto">
+            <div><span class="text-zinc-500"># 1. إنشاء مشروع Vite جديد</span></div>
+            <div>npm.cmd create vite@latest my-project -- --template react</div>
+            <div><span class="text-zinc-500"># 2. الدخول للمشروع وتثبيت المكتبات الأساسية</span></div>
+            <div>cd my-project</div>
+            <div>npm.cmd install</div>
+            <div>npm.cmd install lucide-react @supabase/supabase-js</div>
+            <div><span class="text-zinc-500"># 3. تشغيل السيرفر المحلي لمعاينة الموقع</span></div>
+            <div>npm.cmd run dev</div>
+          </div>
+          <div class="mt-3 text-xs text-yellow-400 font-bold">
+            💡 ملحوظة: نستخدم <code class="bg-zinc-800 px-1.5 py-0.5 rounded">npm.cmd</code> في PowerShell لتجنب حظر الويندوز لملفات <code class="bg-zinc-800 px-1.5 py-0.5 rounded">.ps1</code>.
+          </div>
+        </div>
+
+        <!-- المربع 2 -->
+        <div class="w-full max-w-3xl rounded-3xl p-6 bg-zinc-900 border-2 border-yellow-400/50 shadow-xl flow-line mb-8">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 rounded-full text-xs font-black bg-yellow-400 text-zinc-950">المرحلة 02 • تركيب الأكواد والملفات</span>
+            <span class="text-xs text-zinc-400 font-bold">تنظيم المشروع</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-white mb-2">نقل الكود بالطريقة الصحيحة بدون إتلاف الترميز</h3>
+          <ul class="text-sm text-zinc-300 space-y-2 list-disc list-inside leading-relaxed">
+            <li>افتح ملف <code class="text-yellow-400 font-bold">src/App.jsx</code> باستخدام محرر أكواد حديث مثل <b>VS Code</b> أو <b>Notepad++</b> (تجنب Notepad العادي لأنه يفسد علامة <code class="text-red-400">`</code>).</li>
+            <li>امسح الكود القديم والصق كود Gemini بالكامل ثم اضغط <kbd class="bg-zinc-800 px-2 py-0.5 rounded text-xs">Ctrl + S</kbd>.</li>
+            <li>ضع الصور والفريمات داخل مجلد <code class="text-yellow-400 font-bold">public/</code> (مثل <code class="text-zinc-200">public/frames/</code> و <code class="text-zinc-200">public/preview.jpg</code>).</li>
+          </ul>
+        </div>
+
+        <!-- المربع 3 -->
+        <div class="w-full max-w-3xl rounded-3xl p-6 bg-zinc-900 border-2 border-emerald-500/50 shadow-xl flow-line mb-8">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 rounded-full text-xs font-black bg-emerald-600 text-white">المرحلة 03 • قاعدة البيانات والأتمتة</span>
+            <span class="text-xs text-zinc-400 font-bold">Supabase + Webhooks</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-white mb-2">ربط الحجوزات ولوحة تحكم الأدمن</h3>
+          <p class="text-sm text-zinc-300 leading-relaxed">
+            إنشاء مشروع مجاني على <b>Supabase</b>، تشغيل كود SQL لإنشاء الجداول (<code class="text-emerald-400">bookings</code>, <code class="text-emerald-400">clinic_settings</code>, <code class="text-emerald-400">clinic_webhooks</code>)، وضع مفاتيح <code class="text-yellow-400">SUPABASE_URL</code> و <code class="text-yellow-400">SUPABASE_ANON_KEY</code> في أعلى <code class="text-yellow-400">App.jsx</code>، وإنشاء حساب الدكتور في قسم Authentication.
+          </p>
+        </div>
+
+        <!-- المربع 4 -->
+        <div class="w-full max-w-3xl rounded-3xl p-6 bg-zinc-900 border-2 border-blue-500/50 shadow-xl">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 rounded-full text-xs font-black bg-blue-600 text-white">المرحلة 04 • الفحص والنشر أونلاين</span>
+            <span class="text-xs text-zinc-400 font-bold">GitHub + Vercel</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-white mb-2">البناء التجريبي ثم الرفع على الرابط الرسمي</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-3">
+            <div class="p-4 rounded-2xl bg-zinc-950 border border-zinc-800">
+              <div class="text-xs font-black text-yellow-400 mb-1">الطريقة أ: عبر GitHub Desktop (الأفضل)</div>
+              <p class="text-xs text-zinc-400 leading-relaxed">
+                اكتب ملخص التعديل في <b>Summary</b> ⬅️ اضغط <b>Commit to main</b> ⬅️ اضغط <b>Push origin</b>. سيقوم Vercel ببناء وتحديث الموقع تلقائياً خلال 30 ثانية.
+              </p>
+            </div>
+            <div class="p-4 rounded-2xl bg-zinc-950 border border-zinc-800">
+              <div class="text-xs font-black text-emerald-400 mb-1">الطريقة ب: بدون GitHub (مباشر)</div>
+              <p class="text-xs text-zinc-400 leading-relaxed">
+                افتح التيرمينال داخل فولدر المشروع واكتب <code class="text-white">npm i -g vercel</code> ثم <code class="text-white">vercel --prod</code> لرفعه مباشرة من جهازك.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         القسم الثاني: قاموس ملفات المشروع (كل ملف ووظيفته)
+         ========================================================= -->
+    <section id="files" class="space-y-6">
+      <div class="border-r-4 border-red-600 pr-4">
+        <h2 class="text-2xl font-black text-white">خريطة ملفات المشروع (كل ملف ووظيفته بالظبط)</h2>
+        <p class="text-xs sm:text-sm text-zinc-400 mt-1">عشان متتوهش أبداً جوه فولدر المشروع، دي وظيفة كل ملف ومجلد:</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-5 rounded-2xl bg-zinc-900 border border-zinc-800">
+          <div class="flex items-center justify-between mb-2">
+            <code class="text-yellow-400 font-black text-sm">src/App.jsx</code>
+            <span class="text-[11px] px-2 py-0.5 rounded bg-red-600/20 text-red-400 font-bold">القلب النابض</span>
+          </div>
+          <p class="text-xs text-zinc-300 leading-relaxed">
+            الملف الرئيسي للموقع بالكامل؛ يحتوي على التصميم، السكرول أنيميشن، فورم الحجز، لوحة تحكم الدكتور، والربط بـ Supabase والـ Webhooks.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-zinc-900 border border-zinc-800">
+          <div class="flex items-center justify-between mb-2">
+            <code class="text-yellow-400 font-black text-sm">index.html</code>
+            <span class="text-[11px] px-2 py-0.5 rounded bg-blue-600/20 text-blue-400 font-bold">واجهة المتصفح والروابط</span>
+          </div>
+          <p class="text-xs text-zinc-300 leading-relaxed">
+            الصفحة الأساسية التي تحمل التطبيق؛ نضع بداخلها عنوان الموقع في التبويب (<code class="text-zinc-200">&lt;title&gt;</code>) ووسوم معاينة الرابط وصورته (<code class="text-zinc-200">og:image</code>) للواتساب وفيسبوك.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-zinc-900 border border-zinc-800">
+          <div class="flex items-center justify-between mb-2">
+            <code class="text-yellow-400 font-black text-sm">public/ (مجلد الملفات العامة)</code>
+            <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-600/20 text-emerald-400 font-bold">الصور والفريمات</span>
+          </div>
+          <p class="text-xs text-zinc-300 leading-relaxed">
+            أي ملف يوضع هنا يصبح متاحاً مباشرة على رابط الموقع (مثلاً <code class="text-zinc-200">public/preview.jpg</code> يفتح على <code class="text-zinc-200">site.com/preview.jpg</code>). يضم مجلد <code class="text-zinc-200">frames/</code> وصورة المعاينة.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-zinc-900 border border-zinc-800">
+          <div class="flex items-center justify-between mb-2">
+            <code class="text-yellow-400 font-black text-sm">package.json</code>
+            <span class="text-[11px] px-2 py-0.5 rounded bg-purple-600/20 text-purple-400 font-bold">بطاقة تعريف المشروع</span>
+          </div>
+          <p class="text-xs text-zinc-300 leading-relaxed">
+            يسجل أسماء كل المكتبات المثبتة في المشروع (مثل React, Tailwind, Lucide, Supabase) وأوامر التشغيل (<code class="text-zinc-200">dev</code> و <code class="text-zinc-200">build</code>) التي يعتمد عليها Vercel.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-zinc-900 border border-zinc-800">
+          <div class="flex items-center justify-between mb-2">
+            <code class="text-yellow-400 font-black text-sm">src/index.css & src/main.jsx</code>
+            <span class="text-[11px] px-2 py-0.5 rounded bg-zinc-700 text-zinc-300 font-bold">نقطة التشغيل</span>
+          </div>
+          <p class="text-xs text-zinc-300 leading-relaxed">
+            ملف <code class="text-zinc-200">index.css</code> يستدعي قواعد Tailwind CSS، وملف <code class="text-zinc-200">main.jsx</code> هو حلقة الوصل التي تحقن <code class="text-zinc-200">App.jsx</code> داخل صفحة <code class="text-zinc-200">index.html</code>.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-zinc-900 border border-zinc-800">
+          <div class="flex items-center justify-between mb-2">
+            <code class="text-yellow-400 font-black text-sm">node_modules/ & dist/</code>
+            <span class="text-[11px] px-2 py-0.5 rounded bg-amber-600/20 text-amber-400 font-bold">مجلدات تلقائية</span>
+          </div>
+          <p class="text-xs text-zinc-300 leading-relaxed">
+            لا تلمسهم يدوياً: <code class="text-zinc-200">node_modules</code> يحتوي على أكواد المكتبات المثبتة، و <code class="text-zinc-200">dist</code> هو المجلد النهائي المضغوط الذي ينتجه أمر <code class="text-zinc-200">npm run build</code>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         القسم الثالث: هندسة قاعدة البيانات (Supabase Architecture)
+         ========================================================= -->
+    <section id="database" class="space-y-6">
+      <div class="border-r-4 border-emerald-500 pr-4">
+        <h2 class="text-2xl font-black text-white">هندسة قاعدة البيانات والصلاحيات (Supabase)</h2>
+        <p class="text-xs sm:text-sm text-zinc-400 mt-1">كيف تم تأمين بيانات المرضى وربط لوحة تحكم الدكتور:</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="p-5 rounded-2xl bg-zinc-900 border border-emerald-500/30">
+          <div class="text-sm font-black text-emerald-400 mb-2">1. جدول الحجوزات (bookings)</div>
+          <p class="text-xs text-zinc-300 leading-relaxed">
+            يخزن بيانات المريض، سبب الحجز، التاريخ، الفترة، كود المتابعة (<code class="text-yellow-400">HC-XXXX</code>)، وحالة الحجز (<code class="text-zinc-200">pending / confirmed / cancelled</code>). محمي بسياسة RLS تمنع أي زائر من رؤية حجوزات الآخرين.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-zinc-900 border border-emerald-500/30">
+          <div class="text-sm font-black text-emerald-400 mb-2">2. جدول الإعدادات (clinic_settings)</div>
+          <p class="text-xs text-zinc-300 leading-relaxed">
+            يخزن أرقام الواتساب والهاتف، وكل النصوص المعدلة بالعربي والإنجليزي (<code class="text-yellow-400">custom_ar</code> و <code class="text-yellow-400">custom_en</code>) بصيغة JSON لكي تظهر تعديلات الدكتور على الموقع فوراً.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-zinc-900 border border-emerald-500/30">
+          <div class="text-sm font-black text-emerald-400 mb-2">3. جدول الأتمتة (clinic_webhooks)</div>
+          <p class="text-xs text-zinc-300 leading-relaxed">
+            يخزن روابط <b>n8n / Make</b> وحالتها (<code class="text-yellow-400">is_active</code>). عند تسجيل أي حجز جديد، يتم استدعاء دالة آمنة لإرسال بيانات الحجز فوراً لكل رابط مفعّل.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         القسم الرابع: خارطة صورة الرابط ومشاركته (Link Preview Roadmap)
+         ========================================================= -->
+    <section id="deploy" class="space-y-6">
+      <div class="border-r-4 border-blue-500 pr-4">
+        <h2 class="text-2xl font-black text-white">خارطة إضافة صورة للرابط وحل مشاكل ظهورها على الموبايل</h2>
+        <p class="text-xs sm:text-sm text-zinc-400 mt-1">التسلسل الصحيح لضمان ظهور صورة المعاينة على واتساب وفيسبوك وتليجرام:</p>
+      </div>
+
+      <div class="p-6 rounded-3xl bg-zinc-900 border border-zinc-800 space-y-5">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 rounded-2xl bg-zinc-950 border border-zinc-800">
+            <span class="text-xs font-black text-blue-400">خطوة 1 • مواصفات الصورة</span>
+            <p class="text-xs text-zinc-300 mt-2 leading-relaxed">
+              ضع الصورة داخل مجلد <code class="text-yellow-400">public</code> باسم <code class="text-yellow-400">preview.jpg</code>. يجب أن تكون بصيغة <b>JPG</b> حقيقية (وليست WebP)، وحجمها أقل من <b>300 KB</b> لكي يقبلها واتساب الموبايل.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-zinc-950 border border-zinc-800">
+            <span class="text-xs font-black text-blue-400">خطوة 2 • وسوم index.html</span>
+            <p class="text-xs text-zinc-300 mt-2 leading-relaxed">
+              تأكد أن وسم <code class="text-yellow-400">og:image</code> يحتوي على الرابط الكامل للموقع وليس مساراً نسبياً:<br>
+              <code class="text-emerald-400 text-[11px]">https://hero-clinic.vercel.app/preview.jpg</code>
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-zinc-950 border border-zinc-800">
+            <span class="text-xs font-black text-blue-400">خطوة 3 • كسر كاش الموبايل (Cache)</span>
+            <p class="text-xs text-zinc-300 mt-2 leading-relaxed">
+              إذا ظهرت الصورة على اللابتوب ولم تظهر على هاتفك، فذلك لأن واتساب موبايلك خزّن النسخة القديمة للرابط. أضف <code class="text-yellow-400">?v=3</code> لنهاية الرابط عند الإرسال أو امسح كاش التطبيق.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         القسم الخامس: شجرة قرارات حل المشاكل (If This -> Do That)
+         ========================================================= -->
+    <section id="troubleshoot" class="space-y-6">
+      <div class="border-r-4 border-yellow-400 pr-4">
+        <h2 class="text-2xl font-black text-yellow-400">شجرة حل المشاكل التي واجهتنا (إذا حدث كذا ⬅️ افعل كذا)</h2>
+        <p class="text-xs sm:text-sm text-zinc-400 mt-1">مرجعك السريع لأي خطأ قد يظهر لك في المشاريع المستقبلية:</p>
+      </div>
+
+      <div class="space-y-4">
+        <!-- مشكلة 1 -->
+        <div class="p-5 rounded-2xl bg-zinc-900 border border-zinc-800 flex flex-col md:flex-row gap-4 justify-between">
+          <div class="md:w-5/12">
+            <span class="text-[11px] font-black px-2.5 py-0.5 rounded bg-red-600/20 text-red-400">مشكلة 1 • فشل البناء في Vercel</span>
+            <h4 class="text-sm font-extrabold text-white mt-1.5">ظهور خطأ <code class="text-red-400">Expected '}' but found 'Identifier'</code></h4>
+            <p class="text-xs text-zinc-400 mt-1">السبب: حفظ الملف في Notepad العادي أفسد علامة الفاصلة المقلوبة (<code class="text-zinc-200">`</code>).</p>
+          </div>
+          <div class="md:w-7/12 p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs space-y-1.5">
+            <div class="font-bold text-emerald-400">✅ الحل الأول:</div>
+            <p class="text-zinc-300">لا تستخدم Notepad العادي؛ انسخ الكود النظيف والصقه عبر <b>VS Code</b> أو <b>Notepad++</b> بترميز UTF-8، ثم اختبر محلياً بـ <code class="text-yellow-400">npm.cmd run build</code> قبل الرفع.</p>
+            <div class="font-bold text-yellow-400 pt-1">🔄 الحل البديل (لو الملف باظ):</div>
+            <p class="text-zinc-300">استرجع آخر نسخة سليمة بأمر <code class="text-white">git checkout HEAD -- src/App.jsx</code> أو استبدل محتوى الملف بالكامل بنسخة نظيفة.</p>
+          </div>
+        </div>
+
+        <!-- مشكلة 2 -->
+        <div class="p-5 rounded-2xl bg-zinc-900 border border-zinc-800 flex flex-col md:flex-row gap-4 justify-between">
+          <div class="md:w-5/12">
+            <span class="text-[11px] font-black px-2.5 py-0.5 rounded bg-red-600/20 text-red-400">مشكلة 2 • حظر أوامر PowerShell</span>
+            <h4 class="text-sm font-extrabold text-white mt-1.5">ظهور خطأ <code class="text-red-400">running scripts is disabled on this system</code></h4>
+            <p class="text-xs text-zinc-400 mt-1">السبب: سياسة أمان الويندوز تمنع تشغيل ملف <code class="text-zinc-200">npm.ps1</code>.</p>
+          </div>
+          <div class="md:w-7/12 p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs space-y-1.5">
+            <div class="font-bold text-emerald-400">✅ الحل الفوري:</div>
+            <p class="text-zinc-300">استخدم دائماً <code class="text-yellow-400 font-bold">npm.cmd</code> بدلاً من <code class="text-zinc-400">npm</code> (مثل: <code class="text-white">npm.cmd run build</code> أو <code class="text-white">npm.cmd run dev</code>).</p>
+          </div>
+        </div>
+
+        <!-- مشكلة 3 -->
+        <div class="p-5 rounded-2xl bg-zinc-900 border border-zinc-800 flex flex-col md:flex-row gap-4 justify-between">
+          <div class="md:w-5/12">
+            <span class="text-[11px] font-black px-2.5 py-0.5 rounded bg-red-600/20 text-red-400">مشكلة 3 • خطأ المسار في التيرمينال</span>
+            <h4 class="text-sm font-extrabold text-white mt-1.5">ظهور خطأ <code class="text-red-400">ENOENT: no such file or directory</code></h4>
+            <p class="text-xs text-zinc-400 mt-1">السبب: التيرمينال واقف في مجلد المستخدم الرئيسي وليس داخل مجلد المشروع.</p>
+          </div>
+          <div class="md:w-7/12 p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs space-y-1.5">
+            <div class="font-bold text-emerald-400">✅ الحل الفوري:</div>
+            <p class="text-zinc-300">ادخل لمجلد المشروع أولاً بأمر <code class="text-yellow-400 font-bold">cd hero-clinic</code> وتأكد أن المسار الظاهر ينتهي باسم المشروع قبل تشغيل أي أمر.</p>
+          </div>
+        </div>
+
+        <!-- مشكلة 4 -->
+        <div class="p-5 rounded-2xl bg-zinc-900 border border-zinc-800 flex flex-col md:flex-row gap-4 justify-between">
+          <div class="md:w-5/12">
+            <span class="text-[11px] font-black px-2.5 py-0.5 rounded bg-red-600/20 text-red-400">مشكلة 4 • التراجع عن تعديل لم يعجبك</span>
+            <h4 class="text-sm font-extrabold text-white mt-1.5">رفعت تحديثاً على الموقع وتريد العودة للنسخة السابقة</h4>
+            <p class="text-xs text-zinc-400 mt-1">السبب: الرغبة في التراجع السريع أو الدائم عن آخر Commit.</p>
+          </div>
+          <div class="md:w-7/12 p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs space-y-1.5">
+            <div class="font-bold text-emerald-400">✅ الحل الدائم (يعدل الكود والموقع):</div>
+            <p class="text-zinc-300">من <b>GitHub Desktop</b> ⬅️ تبويب <b>History</b> ⬅️ كليك يمين على التعديل الأخير ⬅️ <b>Revert changes in commit</b> ⬅️ ثم <b>Push origin</b>.</p>
+            <div class="font-bold text-yellow-400 pt-1">⚡ الحل الفوري (من Vercel في ثانيتين):</div>
+            <p class="text-zinc-300">من لوحة تحكم <b>Vercel</b> ⬅️ تبويب <b>Deployments</b> ⬅️ اضغط على الـ 3 نقط بجانب النسخة السابقة ⬅️ <b>Instant Rollback</b>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-zinc-800 py-8 text-center text-xs text-zinc-500 font-bold">
+    تم إعداد هذا الدليل الهندسي ليكون مرجعك الكامل لبناء ونشر وتطوير مواقعك باحترافية 🚀
+  </footer>
+
+</body>
+</html>
